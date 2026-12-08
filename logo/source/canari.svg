@@ -1,0 +1,17 @@
+<!-- Logo THT « Le canari » : jarre d'epargne traditionnelle + piece doree qui tombe dedans.
+     Carre 512 sans coins arrondis (Play Store / Android appliquent l'arrondi). Dessin dans la zone sure. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#E8B04B"/>
+  <g transform="translate(256 262) scale(0.86)">
+    <!-- piece doree (cerclee de bleu nuit) qui entre dans la jarre -->
+    <circle cx="0" cy="-128" r="40" fill="#FFF4DC" stroke="#1F2430" stroke-width="12"/>
+    <rect x="-6" y="-146" width="12" height="36" rx="6" fill="#1F2430"/>
+    <!-- levre evasee -->
+    <path d="M-92 -76 h184 a14 14 0 0 1 0 28 h-184 a14 14 0 0 1 0 -28z" fill="#1F2430"/>
+    <!-- corps large du canari, base plate -->
+    <path d="M-62 -48 h124 c70 22 118 70 118 128 c0 52 -36 92 -86 108 h-188 c-50 -16 -86 -56 -86 -108 c0 -58 48 -106 118 -128z" fill="#1F2430"/>
+    <!-- bandes decoratives -->
+    <path d="M-150 40 h300" stroke="#E8B04B" stroke-width="12" stroke-linecap="round"/>
+    <path d="M-128 84 l20 -20 20 20 20 -20 20 20 20 -20 20 20 20 -20 20 20 20 -20 20 20 20 -20 20 20" stroke="#E8B04B" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

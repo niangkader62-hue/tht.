@@ -906,7 +906,9 @@ const AuthScreen = ({onLogin,googleInfo}) => {
   };
 
   const doGoogle=async()=>{
-    setErr("");setLoading(true);
+    setErr("");
+    if(!googleDispo)return setErr("La connexion Google sera activée très bientôt. En attendant, crée ton compte avec ton numéro ci-dessous.");
+    setLoading(true);
     const res=await signInWithGoogle();
     if(!res.ok){setLoading(false);setErr(res.err);}
   };
@@ -993,25 +995,39 @@ const AuthScreen = ({onLogin,googleInfo}) => {
   );
 
   if(step==="welcome") return(
-    <div style={W}><div style={C}>
-      <div style={{textAlign:"center",paddingBottom:8}}>
-        <div style={{width:120,height:120,borderRadius:32,margin:"0 auto 18px",overflow:"hidden",boxShadow:"0 8px 24px rgba(232,176,75,0.3)"}}>
-          <img src={logoIcon} alt="THT" style={{width:"100%",height:"100%",objectFit:"cover"}}/>
+    <div style={{minHeight:"100vh",minHeight:"100dvh",background:"radial-gradient(120% 60% at 50% 0%,#FFF1D2 0%,#FBF8F2 60%)",display:"flex",justifyContent:"center",padding:"max(28px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))",overflowY:"auto"}}>
+      <div style={{width:"100%",maxWidth:420,display:"flex",flexDirection:"column"}}>
+        <div style={{textAlign:"center",marginTop:4}}>
+          <div style={{width:72,height:72,borderRadius:20,margin:"0 auto",overflow:"hidden",boxShadow:"0 14px 34px -10px rgba(181,122,20,0.55)",animation:"introFadeUp 0.6s ease-out both"}}>
+            <img src={logoIcon} alt="THT" style={{width:"100%",height:"100%",objectFit:"cover"}}/>
+          </div>
+          <p style={{margin:"10px 0 0",fontFamily:"'Sora','Manrope',sans-serif",fontWeight:800,fontSize:18,letterSpacing:3,color:"#1F2430"}}>THT</p>
+          <p style={{margin:"2px 0 0",fontSize:14,fontWeight:700,color:"#B57A14",letterSpacing:.3}}>Tontine Habi Traoré</p>
         </div>
-        <h1 style={{color:"#1F2430",fontSize:30,fontWeight:900,margin:"8px 0 4px",letterSpacing:2}}>THT</h1>
-        <p style={{color:"#5F6577",fontSize:14,margin:0}}>Tontine Habi Traore - Digitale. Securisee.</p>
+        <h1 style={{margin:"18px 0 6px",textAlign:"center",fontSize:27,lineHeight:1.15,color:"#1F2430",animation:"introFadeUp 0.6s ease-out 0.15s both"}}>Ta tontine,<br/>en toute confiance.</h1>
+        <p style={{margin:"0 auto",maxWidth:320,textAlign:"center",fontSize:15,lineHeight:1.45,color:"#5F6577",animation:"introFadeUp 0.6s ease-out 0.25s both"}}>Tontines, cagnottes et épargne au même endroit, avec tes proches.</p>
+        <div className="tht-atouts" style={{margin:"18px 0 0",background:"#FFFFFF",border:"1px solid #EEE6D8",borderRadius:20,padding:"2px 16px",boxShadow:"0 10px 30px -18px rgba(31,36,48,0.35)",animation:"introFadeUp 0.6s ease-out 0.35s both"}}>
+          {[["👥","Tontines et cagnottes","Chaque cotisation suivie, membre par membre."],["💬","Rappels WhatsApp","Préviens le groupe en un seul geste."],["🔒","Argent suivi avec preuve","Photo et reçu pour chaque versement."]].map(([ic,t1,t2],i)=>(
+            <div key={t1} style={{display:"flex",alignItems:"center",gap:12,padding:"10px 0",borderTop:i?"1px solid #F1EBDF":"none"}}>
+              <span style={{width:38,height:38,borderRadius:12,flex:"none",display:"flex",alignItems:"center",justifyContent:"center",fontSize:19,background:"#FFF4DC"}}>{ic}</span>
+              <span style={{minWidth:0}}><b style={{display:"block",fontSize:15.5,color:"#1F2430"}}>{t1}</b><span style={{display:"block",fontSize:14,color:"#5F6577",lineHeight:1.35}}>{t2}</span></span>
+            </div>
+          ))}
+        </div>
+        <div style={{flex:1,minHeight:18}}/>
+        <div style={{animation:"introFadeUp 0.6s ease-out 0.45s both"}}>
+          <button onClick={doGoogle} disabled={loading} style={{width:"100%",minHeight:58,display:"flex",alignItems:"center",justifyContent:"center",gap:12,background:"#FFFFFF",color:"#1F2430",border:"1.5px solid #DADCE0",borderRadius:18,fontWeight:800,fontSize:17,cursor:loading?"wait":"pointer",boxShadow:"0 8px 22px -12px rgba(31,36,48,0.45)"}}>
+            <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            {loading?"Ouverture de Google...":"Continuer avec Google"}
+          </button>
+          <p style={{margin:"10px 0 0",textAlign:"center",fontSize:13.5,color:"#7A8094"}}>🔐 Connexion sécurisée, sans code à retenir</p>
+          {err&&<div style={{marginTop:10}}><ErrBox msg={err}/></div>}
+          {!googleDispo&&<button onClick={()=>go("register")} style={{width:"100%",marginTop:4,background:"transparent",border:"2px solid #EEE6D8",borderRadius:16,padding:"13px",color:"#1F2430",fontWeight:700,fontSize:15,cursor:"pointer"}}>Créer un compte avec mon numéro</button>}
+          <p style={{margin:"10px 0 0",textAlign:"center",fontSize:14.5,color:"#5F6577"}}>Déjà un compte avec ton numéro ? <button onClick={()=>go("login")} style={{background:"none",border:"none",padding:0,color:"#B57A14",fontWeight:800,fontSize:14.5,cursor:"pointer",textDecoration:"underline"}}>Se connecter</button></p>
+          <p style={{margin:"12px 0 0",textAlign:"center",fontSize:12.5,lineHeight:1.5,color:"#9A9EA9"}}>En continuant, tu acceptes notre <a href="/confidentialite.html" target="_blank" rel="noopener" style={{color:"#7A8094",fontWeight:700}}>politique de confidentialité</a>.</p>
+        </div>
       </div>
-      <div style={{display:"flex",flexDirection:"column",gap:12,marginTop:32}}>
-        {googleDispo&&<>
-        <GoogleBtn onClick={doGoogle} disabled={loading}>{loading?"Ouverture de Google...":"Continuer avec Google"}</GoogleBtn>
-        <ErrBox msg={err}/>
-        <div style={{display:"flex",alignItems:"center",gap:10,color:"#7A8094",fontSize:14,margin:"2px 0"}}><span style={{flex:1,height:1,background:"#F4EFE5"}}/>ou avec ton numéro<span style={{flex:1,height:1,background:"#F4EFE5"}}/></div>
-        </>}
-        <Btn onClick={()=>go("register")}>Creer mon compte gratuit</Btn>
-        <button onClick={()=>go("login")} style={{width:"100%",background:"transparent",border:"2px solid #EEE6D8",borderRadius:14,padding:"13px",color:"#1F2430",fontWeight:700,fontSize:15,cursor:"pointer"}}>J'ai déjà un compte</button>
-      </div>
-      <p style={{color:"#7A8094",fontSize:13,textAlign:"center",marginTop:20}}>Donnees chiffrees - 100% prive</p>
-    </div></div>
+    </div>
   );
 
   if(step==="google") return(

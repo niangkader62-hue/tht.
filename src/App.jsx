@@ -3569,7 +3569,7 @@ Toutes les fonctionnalites de l application THT (utilise cette liste pour repond
 - RAPPORTS DE REUNION, TACHES, EVENEMENTS : sections disponibles dans chaque tontine (onglet "Plus").
 - EXPORT : rapport PDF et export Excel/CSV des donnees, disponibles dans Profil.
 - PARRAINAGE : chaque utilisatrice a un code a partager. Tous les 5 filleuls inscrits avec son code, elle gagne 1 place de membre supplementaire dans ses tontines.
-- LIMITES DU PLAN GRATUIT : 1 tontine, 15 membres par tontine (+1 par tranche de 5 filleuls), et 10 questions par jour a HABY. Le Premium (1 000 FCFA/mois ou 10 000 FCFA/an) enleve toutes ces limites. L abonnement a une date de fin et doit etre renouvele.
+- LIMITES DU PLAN GRATUIT : 1 tontine, 15 membres par tontine (+1 par tranche de 5 filleuls), et 15 questions par jour a HABY. Le Premium (1 000 FCFA/mois ou 10 000 FCFA/an) enleve toutes ces limites. L abonnement a une date de fin et doit etre renouvele.
 - ADMINISTRATION (reservee a la responsable de l application, pas aux utilisatrices) : gestion des abonnements et suppression complete d un compte cree par erreur, ce qui libere le numero de telephone pour une nouvelle inscription. Si une utilisatrice veut supprimer son compte, dis-lui de contacter le support.
 
 Ce que l application ne fait PAS (ne l invente jamais) : elle ne transporte aucun argent, ne fait aucun paiement, ne se connecte a aucun compte Orange Money ou Wave. C est un carnet de comptes numerique : l argent circule directement entre les personnes, en main propre ou par mobile money, et l application enregistre ce que la creatrice declare avoir recu.

@@ -18,6 +18,8 @@ const corsHeaders = {
 const QUOTA_GRATUIT_PAR_JOUR = 15;   // questions/jour sur le plan gratuit
 const MAX_MESSAGES_HISTORIQUE = 10;  // derniers messages envoyes a l'IA
 const MAX_TOKENS_REPONSE = 1200;     // marge suffisante pour ne pas couper les reponses
+const MAX_CARACTERES_MESSAGE = 2000;   // une question ne peut pas etre un roman (cout)
+const MAX_CARACTERES_CONSIGNE = 20000; // consigne + contexte des tontines envoyes par l'app
 
 const json = (corps: unknown, status = 200) =>
   new Response(JSON.stringify(corps), {
@@ -48,9 +50,14 @@ Deno.serve(async (req) => {
         const { data } = await service.auth.getUser(jeton);
         userId = data?.user?.id ?? null;
       }
-    } catch { /* on continue sans quota */ }
+    } catch { /* jeton illisible : traite comme "non connecte" ci-dessous */ }
 
-    if (userId) {
+    // SECURITE : avant, un appel SANS compte passait sans aucune limite (le quota ne
+    // s'appliquait qu'aux personnes connectees). N'importe qui pouvait donc utiliser
+    // HABY a l'infini, aux frais du proprietaire. Desormais : compte obligatoire.
+    if (!userId) return json({ error: "Connecte-toi pour parler a HABY." }, 401);
+
+    {
       try {
         const { data: profil } = await service.from("users").select("plan, role").eq("id", userId).single();
         const illimite = profil?.plan === "premium" || profil?.role === "admin";
@@ -74,10 +81,10 @@ Deno.serve(async (req) => {
     }
 
     // Seuls les derniers echanges sont envoyes.
-    const recents = (messages || []).slice(-MAX_MESSAGES_HISTORIQUE);
+    const recents = (Array.isArray(messages) ? messages : []).slice(-MAX_MESSAGES_HISTORIQUE);
     const contents = recents.map((m: { role: string; content: string }) => ({
       role: m.role === "assistant" ? "model" : "user",
-      parts: [{ text: m.content }],
+      parts: [{ text: String(m?.content ?? "").slice(0, MAX_CARACTERES_MESSAGE) }],
     }));
     // Gemini EXIGE que la conversation commence par un tour "user". Or le premier message
     // affiche dans le chat est l'accueil de HABY (role "model") : envoye tel quel, il
@@ -87,7 +94,7 @@ Deno.serve(async (req) => {
     if (contents.length === 0) return reponseHaby("Pose-moi ta question et je te reponds !");
 
     const corpsGemini = JSON.stringify({
-      systemInstruction: { parts: [{ text: system }] },
+      systemInstruction: { parts: [{ text: String(system ?? "").slice(0, MAX_CARACTERES_CONSIGNE) }] },
       contents,
       // thinkingBudget: 0 -> on DESACTIVE la "reflexion interne" de gemini-2.5-flash. Sinon
       // elle consomme une partie du budget de tokens et la reponse visible etait COUPEE en

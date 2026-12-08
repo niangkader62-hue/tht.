@@ -155,3 +155,6 @@ h1, h2, h3,
 @media (prefers-reduced-motion: reduce) {
   .aurore i, .tht-ecran > * > *, .tht-grid > *, .tht-creer, .tht-logo-xl i { animation: none !important; }
 }
+
+/* Accueil : sur les petits ecrans, on masque la carte des avantages pour que le bouton Google reste visible sans defiler */
+@media (max-height: 660px) { .tht-atouts { display: none; } }

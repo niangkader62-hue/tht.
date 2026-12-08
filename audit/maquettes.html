@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THT — 3 maquettes de l'écran d'accueil</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#ECE9E2;color:#1d1d1f;padding:32px 16px 60px}
+header.top{max-width:1180px;margin:0 auto 28px}
+header.top h1{font-size:26px;margin-bottom:6px}
+header.top p{color:#555;font-size:15px;line-height:1.5;max-width:760px}
+.grid{display:flex;flex-wrap:wrap;gap:36px;justify-content:center;max-width:1180px;margin:0 auto}
+.col{width:340px}
+.col h2{font-size:19px;margin-bottom:4px}
+.col .why{font-size:14px;color:#555;line-height:1.5;margin-bottom:14px;min-height:84px}
+.phone{width:340px;height:720px;border-radius:38px;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.25);border:8px solid #111}
+.scr{height:100%;overflow-y:auto;padding-bottom:84px}
+.scr::-webkit-scrollbar{display:none}
+.nav{position:absolute;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;justify-content:space-around;padding-bottom:8px}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:600}
+.nav svg{width:24px;height:24px}
+.money{font-variant-numeric:tabular-nums}
+
+/* ========== A : CLAIR & SIMPLE ========== */
+.a{background:#FBF8F2;color:#1F2430}
+.a .hd{padding:26px 20px 8px;display:flex;justify-content:space-between;align-items:center}
+.a .hello{font-size:15px;color:#6B6F7B}
+.a .name{font-size:24px;font-weight:800}
+.a .av{width:44px;height:44px;border-radius:50%;background:#F2C66D;display:grid;place-items:center;font-weight:800;font-size:18px}
+.a .due{margin:12px 16px;background:#fff;border-radius:22px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.06);border:2px solid #E8B04B}
+.a .due .lb{font-size:14px;color:#6B6F7B;font-weight:600}
+.a .due .amt{font-size:34px;font-weight:900;margin:4px 0}
+.a .due .when{font-size:15px;color:#B25E00;font-weight:700;margin-bottom:14px}
+.a .btn{display:block;width:100%;border:none;border-radius:16px;padding:16px;font-size:17px;font-weight:800;background:#1F2430;color:#fff}
+.a .sec{padding:18px 20px 8px;font-size:17px;font-weight:800;display:flex;justify-content:space-between}
+.a .sec a{font-size:14px;color:#B57A14;text-decoration:none}
+.a .card{margin:0 16px 12px;background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.a .row{display:flex;justify-content:space-between;align-items:center}
+.a .t{font-size:17px;font-weight:800}
+.a .s{font-size:14px;color:#6B6F7B;margin-top:3px}
+.a .bar{height:10px;border-radius:9px;background:#EFEAE0;margin:12px 0 6px;overflow:hidden}
+.a .bar i{display:block;height:100%;background:#2E9E6A;border-radius:9px}
+.a .ok{font-size:14px;color:#2E7D55;font-weight:700}
+.a .tag{font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;background:#E7F5EE;color:#2E7D55}
+.a .tag.r{background:#FDECEC;color:#C0392B}
+.a .add{margin:4px 16px 0;border:2px dashed #D9CFBE;border-radius:18px;padding:16px;text-align:center;font-size:16px;font-weight:700;color:#8A7A5C}
+.a .nav{background:#fff;border-top:1px solid #EEE6D8;color:#8B8F9A}
+.a .nav .on{color:#B57A14}
+
+/* ========== B : NUIT DORÉE (évolution) ========== */
+.b{background:#070C22;color:#F5F2EA}
+.b .hd{padding:24px 20px 6px;display:flex;justify-content:space-between;align-items:center}
+.b .hello{font-size:14px;color:#97A3C9}
+.b .name{font-size:23px;font-weight:800}
+.b .bell{width:42px;height:42px;border-radius:14px;background:#121A3A;display:grid;place-items:center;position:relative}
+.b .bell b{position:absolute;top:7px;right:8px;width:9px;height:9px;border-radius:50%;background:#FB7185}
+.b .hero{margin:14px 16px;border-radius:24px;padding:20px;background:linear-gradient(140deg,#F7D88E 0%,#E8B04B 45%,#B9771E 100%);color:#1B1203}
+.b .hero .lb{font-size:13px;font-weight:700;opacity:.75;letter-spacing:.3px}
+.b .hero .amt{font-size:32px;font-weight:900;margin:2px 0 2px}
+.b .hero .sub{font-size:14px;font-weight:600;opacity:.8}
+.b .hero .acts{display:flex;gap:10px;margin-top:16px}
+.b .hero button{flex:1;border:none;border-radius:14px;padding:13px 6px;font-size:15px;font-weight:800}
+.b .hero .p{background:#1B1203;color:#F7D88E}
+.b .hero .g{background:rgba(27,18,3,.12);color:#1B1203}
+.b .chips{display:flex;gap:10px;padding:4px 16px 0;overflow-x:auto}
+.b .chip{flex:0 0 auto;background:#121A3A;border:1px solid #1E2A55;border-radius:16px;padding:12px 14px;min-width:120px}
+.b .chip .k{font-size:12px;color:#97A3C9}
+.b .chip .v{font-size:17px;font-weight:800;margin-top:2px}
+.b .sec{padding:20px 20px 10px;font-size:16px;font-weight:800;display:flex;justify-content:space-between}
+.b .sec a{font-size:13px;color:#E8B04B;text-decoration:none}
+.b .card{margin:0 16px 10px;background:#101733;border:1px solid #1E2A55;border-radius:18px;padding:15px;display:flex;gap:12px;align-items:center}
+.b .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:18px;flex:0 0 auto}
+.b .t{font-size:16px;font-weight:800}
+.b .s{font-size:13px;color:#97A3C9;margin-top:2px}
+.b .ring{margin-left:auto;width:46px;height:46px;flex:0 0 auto}
+.b .nb{background:#FB7185;color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:1px 7px;margin-left:6px}
+.b .nav{background:#0B1230;border-top:1px solid #1A2450;color:#6F7BA6}
+.b .nav .on{color:#E8B04B}
+
+/* ========== C : CHALEUR COMMUNAUTAIRE ========== */
+.c{background:#FFF6EC;color:#2B1A12}
+.c .top{background:#7A2E1C;color:#FFF1E2;padding:24px 20px 70px;position:relative;overflow:hidden}
+.c .top:after{content:"";position:absolute;inset:0;opacity:.13;background-image:radial-gradient(circle at 10px 10px,#FFD27A 3px,transparent 4px),linear-gradient(45deg,transparent 46%,#FFD27A 47%,#FFD27A 53%,transparent 54%);background-size:28px 28px,28px 28px}
+.c .top>*{position:relative;z-index:1}
+.c .hello{font-size:14px;opacity:.85}
+.c .name{font-size:24px;font-weight:800}
+.c .lang{position:absolute;top:24px;right:20px;background:rgba(255,241,226,.16);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
+.c .turn{margin:-52px 16px 0;background:#fff;border-radius:24px;padding:18px;box-shadow:0 8px 24px rgba(122,46,28,.15);position:relative;z-index:2}
+.c .turn .lb{font-size:13px;font-weight:700;color:#A0522D;text-transform:uppercase;letter-spacing:.5px}
+.c .circle{display:flex;align-items:center;margin:14px 0 10px}
+.c .p{width:42px;height:42px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;margin-left:-10px}
+.c .p:first-child{margin-left:0}
+.c .p.me{width:56px;height:56px;border:3px solid #E39B2D;font-size:19px}
+.c .turn .msg{font-size:16px;line-height:1.4}
+.c .turn .msg b{color:#7A2E1C}
+.c .pay{display:flex;gap:10px;margin-top:14px}
+.c .pay button{flex:1;border:none;border-radius:14px;padding:14px 8px;font-weight:800;font-size:15px}
+.c .om{background:#FF7900;color:#fff}.c .wv{background:#1DC4FF;color:#06283D}
+.c .sec{padding:20px 20px 10px;font-size:17px;font-weight:800}
+.c .card{margin:0 16px 12px;background:#fff;border-radius:18px;padding:15px;border-left:6px solid #E39B2D}
+.c .card.g{border-left-color:#3C8D5A}
+.c .row{display:flex;justify-content:space-between;align-items:center}
+.c .t{font-size:16px;font-weight:800}
+.c .s{font-size:14px;color:#7B6355;margin-top:2px}
+.c .pill{font-size:13px;font-weight:800;border-radius:99px;padding:5px 10px;background:#FFF0DA;color:#A35A00}
+.c .pill.g{background:#E6F4EA;color:#2E6B43}
+.c .dots{display:flex;gap:4px;margin-top:10px}
+.c .dots i{flex:1;height:8px;border-radius:5px;background:#F0E2D2}
+.c .dots i.f{background:#3C8D5A}
+.c .haby{margin:8px 16px;background:#2B1A12;color:#FFF1E2;border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:15px}
+.c .haby .bub{width:40px;height:40px;border-radius:50%;background:#E39B2D;display:grid;place-items:center;font-weight:900;color:#2B1A12;flex:0 0 auto}
+.c .nav{background:#fff;border-top:1px solid #F0E2D2;color:#9C8676}
+.c .nav .on{color:#7A2E1C}
+footer{max-width:1180px;margin:34px auto 0;font-size:14px;color:#555;line-height:1.6}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>THT : 3 idées pour le nouvel écran d'accueil</h1>
+  <p>Les 3 maquettes montrent les mêmes informations : votre prochaine cotisation, le bouton pour payer, vos tontines et qui reçoit la cagnotte. Seule l'ambiance change. Faites défiler chaque téléphone pour voir la suite de l'écran. Les données (Aminata, montants…) sont des exemples.</p>
+</header>
+
+<div class="grid">
+
+<!-- ============ A ============ -->
+<div class="col">
+  <h2>A. « Clair & simple »</h2>
+  <p class="why">Fond clair, très gros textes, un seul gros bouton par carte. Pensé pour les personnes âgées ou peu habituées aux applis, et très lisible en plein soleil. C'est aussi le plus rapide sur les petits téléphones.</p>
+  <div class="phone a"><div class="scr">
+    <div class="hd"><div><div class="hello">Bonjour 👋</div><div class="name">Aminata</div></div><div class="av">A</div></div>
+    <div class="due">
+      <div class="lb">Ta prochaine cotisation</div>
+      <div class="amt money">25 000 FCFA</div>
+      <div class="when">⏰ À payer dans 3 jours (vendredi)</div>
+      <button class="btn">Payer maintenant</button>
+    </div>
+    <div class="sec">Mes tontines <a href="#">Tout voir</a></div>
+    <div class="card">
+      <div class="row"><div><div class="t">Tontine des Mamans</div><div class="s">Cycle 4 sur 12 · Mensuel</div></div><span class="tag">À jour ✓</span></div>
+      <div class="bar"><i style="width:75%"></i></div>
+      <div class="row"><span class="s money">225 000 / 300 000 FCFA</span><span class="ok">9 sur 12 ont payé</span></div>
+    </div>
+    <div class="card">
+      <div class="row"><div><div class="t">Famille Traoré</div><div class="s">Cycle 2 sur 10 · Hebdo</div></div><span class="tag r">1 retard</span></div>
+      <div class="bar"><i style="width:40%;background:#E8B04B"></i></div>
+      <div class="row"><span class="s money">40 000 / 100 000 FCFA</span><span class="s">4 sur 10</span></div>
+    </div>
+    <div class="card"><div class="row"><div><div class="t">🎁 Ce mois, la cagnotte va à</div><div class="s" style="font-size:16px;color:#1F2430;font-weight:700;margin-top:6px">Fatoumata D. · le 30 décembre</div></div></div></div>
+    <div class="add">＋ Créer une tontine</div>
+  </div>
+  <div class="nav">
+    <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>Cagnottes</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 10h14l-1 10H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Épargne</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H8l-4 4z"/></svg>HABY</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</div>
+  </div></div>
+</div>
+
+<!-- ============ B ============ -->
+<div class="col">
+  <h2>B. « Nuit dorée » (évolution)</h2>
+  <p class="why">Garde l'identité actuelle (bleu nuit + or), mais en plus net : moins de flou, une grosse carte dorée en haut, les tontines sous forme de liste avec un cercle de progression. Les habituées ne seront pas perdues.</p>
+  <div class="phone b"><div class="scr">
+    <div class="hd"><div><div class="hello">Bonsoir,</div><div class="name">Aminata ✨</div></div><div class="bell"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F2EA" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"/></svg><b></b></div></div>
+    <div class="hero">
+      <div class="lb">PROCHAINE COTISATION · DANS 3 JOURS</div>
+      <div class="amt money">25 000 FCFA</div>
+      <div class="sub">Tontine des Mamans · vendredi 12 déc.</div>
+      <div class="acts"><button class="p">Payer</button><button class="g">Voir détails</button></div>
+    </div>
+    <div class="chips">
+      <div class="chip"><div class="k">Déjà versé</div><div class="v money">100 000</div></div>
+      <div class="chip"><div class="k">Mon tour</div><div class="v">Mars 2027</div></div>
+      <div class="chip"><div class="k">Caisse sociale</div><div class="v money">18 500</div></div>
+    </div>
+    <div class="sec">Mes tontines <a href="#">Tout voir</a></div>
+    <div class="card">
+      <div class="ic" style="background:#E8B04B;color:#1B1203">TM</div>
+      <div><div class="t">Tontine des Mamans <span class="nb">3</span></div><div class="s">9/12 ont payé · cycle 4</div></div>
+      <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#1E2A55" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#34D399" stroke-width="4" stroke-dasharray="70.7 94.2" stroke-linecap="round" transform="rotate(-90 18 18)"/><text x="18" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#F5F2EA">75%</text></svg>
+    </div>
+    <div class="card">
+      <div class="ic" style="background:#3B4B8F;color:#fff">FT</div>
+      <div><div class="t">Famille Traoré</div><div class="s">4/10 ont payé · 1 retard</div></div>
+      <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#1E2A55" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#E8B04B" stroke-width="4" stroke-dasharray="37.7 94.2" stroke-linecap="round" transform="rotate(-90 18 18)"/><text x="18" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#F5F2EA">40%</text></svg>
+    </div>
+    <div class="card" style="border-style:dashed;justify-content:center;color:#E8B04B;font-weight:800">＋ Créer une tontine</div>
+  </div>
+  <div class="nav">
+    <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg>Cagnottes</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 10h14l-1 10H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Épargne</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H8l-4 4z"/></svg>HABY</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</div>
+  </div></div>
+</div>
+
+<!-- ============ C ============ -->
+<div class="col">
+  <h2>C. « Chaleur communautaire »</h2>
+  <p class="why">Couleurs terre et ocre, motif inspiré du bogolan, et le cercle des membres mis en avant (« qui reçoit ce mois-ci »). Boutons Orange Money et Wave directement sur l'accueil. Plus chaleureux, plus « famille ».</p>
+  <div class="phone c"><div class="scr">
+    <div class="top"><div class="hello">I ni ce, bonjour</div><div class="name">Aminata</div><div class="lang">FR ▾</div></div>
+    <div class="turn">
+      <div class="lb">Tontine des Mamans · ce mois-ci</div>
+      <div class="circle">
+        <div class="p" style="background:#C0703A">K</div>
+        <div class="p" style="background:#3C8D5A">M</div>
+        <div class="p me" style="background:#7A2E1C">F</div>
+        <div class="p" style="background:#B89B2E">S</div>
+        <div class="p" style="background:#5A6FA8">A</div>
+        <div class="p" style="background:#999">+7</div>
+      </div>
+      <div class="msg">C'est <b>Fatoumata</b> qui reçoit <b class="money">300 000 FCFA</b> le 30 déc. Ta part : <b class="money">25 000 FCFA</b>, avant vendredi.</div>
+      <div class="pay"><button class="om">Orange Money</button><button class="wv">Wave</button></div>
+    </div>
+    <div class="sec">Mes tontines</div>
+    <div class="card g">
+      <div class="row"><div class="t">Tontine des Mamans</div><span class="pill g">J'ai payé ✓</span></div>
+      <div class="s">9 sur 12 ont cotisé · cycle 4/12</div>
+      <div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="card">
+      <div class="row"><div class="t">Famille Traoré</div><span class="pill">À payer</span></div>
+      <div class="s">4 sur 10 ont cotisé · cycle 2/10</div>
+      <div class="dots"><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="haby"><div class="bub">H</div><div>« Tu veux que je rappelle les 3 retardataires sur WhatsApp ? »</div></div>
+    <div class="card" style="border:2px dashed #E0C9AE;text-align:center;font-weight:800;color:#A0522D">＋ Créer une tontine</div>
+  </div>
+  <div class="nav">
+    <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg>Cagnottes</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 10h14l-1 10H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Épargne</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H8l-4 4z"/></svg>HABY</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</div>
+  </div></div>
+</div>
+
+</div>
+<footer><b>Dans les 3 cas :</b> textes d'au moins 14 px, accents corrigés, vraies icônes au lieu des lettres « x » et « v », une action principale évidente (payer), et moins d'effets lourds pour que l'app reste rapide sur les petits Android. On peut aussi mélanger, par exemple les couleurs de B avec le cercle des membres de C.</footer>
+</body>
+</html>

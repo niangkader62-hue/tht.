@@ -1,0 +1,30 @@
+
+===== Pixel 5 =====
+✅ RÉUSSI | [android] 1.8 « Déjà collecté » compte les acomptes | affiché : 29 000 FCFA (attendu 29 000 FCFA)
+✅ RÉUSSI | [android] 1.1a La fenêtre « Modifier » affiche le n° Orange Money | champ Orange Money : « 70111111 »
+✅ RÉUSSI | [android] 1.1b « Enregistrer » ne reste pas bloqué | message « Tontine modifiée ! » affiché
+✅ RÉUSSI | [android] 1.1c Rien n'est effacé (date, lien Wave, QR) | date=2027-01-05, lien Wave=https://pay.wave.com/m/test, QR=https://exemple.test/qr.jpg
+✅ RÉUSSI | [android] 1.4a Cocher « payé » n'ajoute que ce qui manque | versé par Awa : 10000 FCFA (attendu 10 000, pas 14 000)
+✅ RÉUSSI | [android] 1.4b Décocher annule bien le paiement | versé par Awa : 4000 FCFA (attendu 4 000)
+✅ RÉUSSI | [android] 1.4c Plus de faux « payé » dans l'historique | lignes « payé » restantes : 0 (ajoutées : 1)
+✅ RÉUSSI | [android] 1.2a Une confirmation est demandée avant de retirer | question posée : « Retirer Binta de la tontine ? Attention : 15 000 FCFA déjà versés et tout son historique de paiements seront aussi effacés. Cette action est définitive. »
+✅ RÉUSSI | [android] 1.2b Si on répond « Annuler », personne n'est supprimé | 3 membres encore présents
+✅ RÉUSSI | [android] 1.9 Le bouton « Retirer » efface l'événement | événement d'Awa après clic : null
+✅ RÉUSSI | [android] 1.7 Rapport : bon nombre de cycles (sur 6) | 2/6 cycles, 1/6 cycles, 2/6 cycles
+✅ RÉUSSI | [android] Aucune erreur JavaScript | console propre
+
+===== iPhone 13 =====
+✅ RÉUSSI | [iphone] 1.8 « Déjà collecté » compte les acomptes | affiché : 29 000 FCFA (attendu 29 000 FCFA)
+✅ RÉUSSI | [iphone] 1.1a La fenêtre « Modifier » affiche le n° Orange Money | champ Orange Money : « 70111111 »
+✅ RÉUSSI | [iphone] 1.1b « Enregistrer » ne reste pas bloqué | message « Tontine modifiée ! » affiché
+✅ RÉUSSI | [iphone] 1.1c Rien n'est effacé (date, lien Wave, QR) | date=2027-01-05, lien Wave=https://pay.wave.com/m/test, QR=https://exemple.test/qr.jpg
+✅ RÉUSSI | [iphone] 1.4a Cocher « payé » n'ajoute que ce qui manque | versé par Awa : 10000 FCFA (attendu 10 000, pas 14 000)
+✅ RÉUSSI | [iphone] 1.4b Décocher annule bien le paiement | versé par Awa : 4000 FCFA (attendu 4 000)
+✅ RÉUSSI | [iphone] 1.4c Plus de faux « payé » dans l'historique | lignes « payé » restantes : 0 (ajoutées : 1)
+✅ RÉUSSI | [iphone] 1.2a Une confirmation est demandée avant de retirer | question posée : « Retirer Binta de la tontine ? Attention : 15 000 FCFA déjà versés et tout son historique de paiements seront aussi effacés. Cette action est définitive. »
+✅ RÉUSSI | [iphone] 1.2b Si on répond « Annuler », personne n'est supprimé | 3 membres encore présents
+✅ RÉUSSI | [iphone] 1.9 Le bouton « Retirer » efface l'événement | événement d'Awa après clic : null
+✅ RÉUSSI | [iphone] 1.7 Rapport : bon nombre de cycles (sur 6) | 2/6 cycles, 1/6 cycles, 2/6 cycles
+✅ RÉUSSI | [iphone] Aucune erreur JavaScript | console propre
+
+BILAN : 24/24 tests réussis

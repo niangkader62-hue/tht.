@@ -1586,7 +1586,8 @@ const ParticipationScreen = ({groupe,onBack,user,onToast,onVoted,deepLink}) => {
   const resteACollecter=Math.max(0,budgetTotal-groupe.cagnotte);
   const aJourP=groupe.membres.filter(m=>m.paye);
   const enRetP=groupe.membres.filter(m=>!m.paye);
-  const collecte=aJourP.reduce((s,m)=>s+montantDu(m),0)+(groupe.montantInitial||0);
+  // "Deja collecte" = ce qui a REELLEMENT ete verse ce cycle (acomptes compris), comme cote membres.
+  const collecte=groupe.membres.reduce((s,m)=>s+(Number(m.versements)||0),0)+(groupe.montantInitial||0);
   const cagnotteTour=groupe.membres.reduce((s,m)=>s+montantDu(m),0)+(groupe.montantInitial||0);
   const taux=groupe.membres.length>0?Math.round((aJourP.length/groupe.membres.length)*100):0;
   const exporterRapportPDF=async()=>{
@@ -2059,8 +2060,10 @@ const GroupeScreen = ({groupe:gInit,onBack,onToast,user,onDeleteGroupe,onUpdateG
     if(!editG.nom.trim())return onToast("Le nom est requis","error");
     if(!editG.montant||Number(editG.montant)<500)return onToast("Montant minimum 500 FCFA","error");
     setEditBusy(true);
-    const majDb={nom:s(editG.nom.trim()),montant:Number(editG.montant),frequence:editG.frequence,date_echeance:editG.dateEcheance||null,numero_orange_money:editG.numeroOrangeMoney.trim()||null,numero_wave:editG.numeroWave.trim()||null,numero_moov_money:editG.numeroMoovMoney.trim()||null,lien_wave:editG.lienWave.trim()||null,lien_orange:editG.lienOrange.trim()||null,qr_paiement_url:editG.qrPaiementUrl||null};
-    const majLocal={nom:s(editG.nom.trim()),montant:Number(editG.montant),frequence:editG.frequence,dateEcheance:editG.dateEcheance||null,numeroOrangeMoney:editG.numeroOrangeMoney.trim()||null,numeroWave:editG.numeroWave.trim()||null,numeroMoovMoney:editG.numeroMoovMoney.trim()||null,lienWave:editG.lienWave.trim()||null,lienOrange:editG.lienOrange.trim()||null,qrPaiementUrl:editG.qrPaiementUrl||null};
+    // Un champ jamais rempli ne doit pas faire planter l'enregistrement (avant : bouton bloque).
+    const net=(v)=>String(v||"").trim()||null;
+    const majDb={nom:s(editG.nom.trim()),montant:Number(editG.montant),frequence:editG.frequence,date_echeance:editG.dateEcheance||null,numero_orange_money:net(editG.numeroOrangeMoney),numero_wave:net(editG.numeroWave),numero_moov_money:net(editG.numeroMoovMoney),lien_wave:net(editG.lienWave),lien_orange:net(editG.lienOrange),qr_paiement_url:editG.qrPaiementUrl||null};
+    const majLocal={nom:s(editG.nom.trim()),montant:Number(editG.montant),frequence:editG.frequence,dateEcheance:editG.dateEcheance||null,numeroOrangeMoney:net(editG.numeroOrangeMoney),numeroWave:net(editG.numeroWave),numeroMoovMoney:net(editG.numeroMoovMoney),lienWave:net(editG.lienWave),lienOrange:net(editG.lienOrange),qrPaiementUrl:editG.qrPaiementUrl||null};
     // Garde-fou anti-blocage : si le reseau ne repond pas en 25s, on abandonne PROPREMENT
     // au lieu de rester fige sur "Enregistrement..." a l'infini. Le try/finally garantit
     // que le bouton se debloque toujours, quoi qu'il arrive.
@@ -2427,7 +2430,8 @@ const GroupeScreen = ({groupe:gInit,onBack,onToast,user,onDeleteGroupe,onUpdateG
   const montantDu=(m)=>(m.montantPerso??groupe.montant);
   const aJour=groupe.membres.filter(m=>m.paye);
   const enRet=groupe.membres.filter(m=>!m.paye);
-  const collecte=aJour.reduce((s,m)=>s+montantDu(m),0)+(groupe.montantInitial||0);
+  // "Deja collecte" = ce qui a REELLEMENT ete verse ce cycle (acomptes compris), comme cote membres.
+  const collecte=groupe.membres.reduce((s,m)=>s+(Number(m.versements)||0),0)+(groupe.montantInitial||0);
   const cagnotteTour=groupe.membres.reduce((s,m)=>s+montantDu(m),0)+(groupe.montantInitial||0);
   const taux=groupe.membres.length>0?Math.round((aJour.length/groupe.membres.length)*100):0;
 
@@ -2443,7 +2447,7 @@ const GroupeScreen = ({groupe:gInit,onBack,onToast,user,onDeleteGroupe,onUpdateG
     y+=6;
     doc.setFontSize(13);doc.text("Suivi par membre",14,y);y+=8;
     doc.setFontSize(10);
-    groupe.membres.forEach(m=>{doc.text(`${m.prenom} - ${fmtFCFA(m.cyclesPaies*groupe.montant)} verse (${m.cyclesPaies}/${m.cyclesTotal} cycles)`,14,y);y+=7;if(y>270){doc.addPage();y=20;}});
+    groupe.membres.forEach(m=>{doc.text(`${m.prenom} - ${fmtFCFA(m.cyclesPaies*montantDu(m))} verse (${m.cyclesPaies}/${groupe.totalCycles} cycles)`,14,y);y+=7;if(y>270){doc.addPage();y=20;}});
     doc.save(`rapport-${groupe.nom.replace(/[^a-z0-9]/gi,"_")}.pdf`);
     onToast("Rapport PDF telecharge !");
   };
@@ -2452,17 +2456,32 @@ const GroupeScreen = ({groupe:gInit,onBack,onToast,user,onDeleteGroupe,onUpdateG
   const toggleP=async(mid)=>{
     const m=groupe.membres.find(x=>x.id===mid);
     const newPaye=!m.paye;
-    const montant=montantDu(m);
+    const du=montantDu(m);
+    const dejaVerse=Number(m.versements)||0;
     const newScore=newPaye?Math.min(m.score+5,100):Math.max(m.score-10,0);
-    const newVersements=newPaye?(m.versements||0)+montant:Math.max(0,(m.versements||0)-montant);
     const newCyclesPaies=newPaye?(m.cyclesPaies||0)+1:Math.max(0,(m.cyclesPaies||0)-1);
+    // Cocher "paye" n'ajoute que ce qui MANQUE (avant : un acompte deja verse etait compte 2 fois).
+    // Decocher retire le paiement ajoute par ce bouton ET sa ligne d'historique (avant : un faux
+    // "paye" restait dans l'historique).
+    let delta=0,txASupprimer=null;
+    if(newPaye){
+      delta=Math.max(0,du-dejaVerse);
+    }else{
+      const {data:txs}=await supabase.from("transactions").select("id,montant").eq("groupe_id",groupe.id).eq("membre_id",mid).eq("cycle",groupe.cycle).eq("statut","paye").is("photo_url",null).order("created_at",{ascending:false}).limit(1);
+      txASupprimer=txs&&txs[0]?txs[0]:null;
+      delta=-Math.min(dejaVerse,txASupprimer?Number(txASupprimer.montant)||0:du);
+    }
+    const newVersements=Math.max(0,dejaVerse+delta);
     const {error}=await supabase.from("membres").update({paye:newPaye,score:newScore,versements:newVersements,cycles_paies:newCyclesPaies}).eq("id",mid);
     if(error)return onToast("Mise à jour impossible","error");
-    if(newPaye){
-      await supabase.from("transactions").insert({groupe_id:groupe.id,membre_id:mid,montant,cycle:groupe.cycle,statut:"paye"});
+    if(newPaye&&delta>0){
+      await supabase.from("transactions").insert({groupe_id:groupe.id,membre_id:mid,montant:delta,cycle:groupe.cycle,statut:"paye"});
     }
-    setGroupe(g=>({...g,cagnotte:newPaye?g.cagnotte+montant:Math.max(0,g.cagnotte-montant),membres:g.membres.map(x=>x.id===mid?{...x,paye:newPaye,score:newScore,versements:newVersements,cyclesPaies:newCyclesPaies}:x)}));
-    onToast("Statut mis a jour");
+    if(!newPaye&&txASupprimer){
+      await supabase.from("transactions").delete().eq("id",txASupprimer.id);
+    }
+    setGroupe(g=>({...g,cagnotte:Math.max(0,g.cagnotte+delta),membres:g.membres.map(x=>x.id===mid?{...x,paye:newPaye,score:newScore,versements:newVersements,cyclesPaies:newCyclesPaies}:x)}));
+    onToast(newPaye?"Marqué comme payé":"Paiement annulé");
   };
   const toggleC=async(cid)=>{
     const c=groupe.checklist.find(x=>x.id===cid);
@@ -2484,8 +2503,10 @@ const GroupeScreen = ({groupe:gInit,onBack,onToast,user,onDeleteGroupe,onUpdateG
     onToast("Tâche supprimée");
   };
   const openEvt=(m)=>{setEvtM(m);setEvtTxt(m.evenement||"");};
-  const saveEvt=async()=>{
-    const val=evtTxt.trim()?s(evtTxt.trim()):null;
+  // texte force : "" pour retirer l'evenement (avant, le bouton Retirer relisait l'ancien texte)
+  const saveEvt=async(texteForce)=>{
+    const txt=typeof texteForce==="string"?texteForce:evtTxt;
+    const val=txt.trim()?s(txt.trim()):null;
     const {error}=await supabase.from("membres").update({evenement:val}).eq("id",evtM.id);
     if(error)return onToast("Mise à jour impossible","error");
     setGroupe(g=>({...g,membres:g.membres.map(m=>m.id===evtM.id?{...m,evenement:val}:m)}));
@@ -2618,6 +2639,11 @@ const GroupeScreen = ({groupe:gInit,onBack,onToast,user,onDeleteGroupe,onUpdateG
     onToast(msg,echecs>0||ignoresLimite>0?"warn":"success");
   };
   const delM=async(mid)=>{
+    // Un seul appui supprimait le membre ET tout son historique de paiements, sans retour possible.
+    const m=(groupe.membres||[]).find(x=>x.id===mid);
+    const nom=m?m.prenom:"ce membre";
+    const verse=m&&m.versements>0?`\n\nAttention : ${fmtFCFA(m.versements)} déjà versés et tout son historique de paiements seront aussi effacés.`:"";
+    if(!window.confirm(`Retirer ${nom} de la tontine ?${verse}\n\nCette action est définitive.`))return;
     const {error}=await supabase.from("membres").delete().eq("id",mid);
     if(error)return onToast("Suppression impossible","error");
     setGroupe(g=>({...g,membres:g.membres.filter(m=>m.id!==mid)}));
@@ -2933,7 +2959,7 @@ THT - Tontine Habi Traore`;
       <div style={{background:"rgba(255,255,255,0.055)",padding:"44px 16px 16px",display:"flex",alignItems:"center",gap:12,borderBottom:"1px solid rgba(255,255,255,0.09)"}}>
         {!guide&&<button onClick={onBack} style={{background:"none",border:"none",color:"#F5F2EA",fontSize:24,cursor:"pointer",padding:0}}>←</button>}
         <div style={{flex:1}}><h2 style={{color:"#F5F2EA",margin:0,fontSize:17,fontWeight:800}}>{groupe.nom}</h2><p style={{color:"#E8B04B",margin:0,fontSize:12}}>{groupe.frequence} - {fmtFCFA(groupe.montant)}/cotisation</p></div>
-        <button onClick={()=>{setEditG({nom:groupe.nom,montant:String(groupe.montant),frequence:groupe.frequence});setShowEdit(true);}} style={{background:"rgba(255,255,255,0.09)",border:"1px solid rgba(255,255,255,0.14)",borderRadius:8,padding:"5px 10px",color:"#E8B04B",fontSize:11,fontWeight:700,cursor:"pointer"}}>Modifier</button>
+        <button onClick={()=>{setEditG({nom:groupe.nom,montant:String(groupe.montant),frequence:groupe.frequence,dateEcheance:groupe.dateEcheance||"",numeroOrangeMoney:groupe.numeroOrangeMoney||"",numeroWave:groupe.numeroWave||"",numeroMoovMoney:groupe.numeroMoovMoney||"",lienWave:groupe.lienWave||"",lienOrange:groupe.lienOrange||"",qrPaiementUrl:groupe.qrPaiementUrl||""});setShowEdit(true);}} style={{background:"rgba(255,255,255,0.09)",border:"1px solid rgba(255,255,255,0.14)",borderRadius:8,padding:"5px 10px",color:"#E8B04B",fontSize:11,fontWeight:700,cursor:"pointer"}}>Modifier</button>
         {!guide&&<button onClick={deleteGroupe} style={{background:"transparent",border:"1px solid #E0526A",borderRadius:8,padding:"5px 10px",color:"#FB7185",fontSize:11,fontWeight:700,cursor:"pointer"}}>Suppr.</button>}
       </div>
       {guide&&<GuideAjoutMembres nbMembres={(groupe.membres||[]).length} onAjouter={()=>{setTab("membres");if((groupe.membres||[]).length>=limiteMembres(user)){setShowUpgrade(true);}else{setShowAdd(true);}}} onFini={onGuideFini}/>}
@@ -3257,7 +3283,7 @@ THT - Tontine Habi Traore`;
         <Fld label="Description (mariage, naissance, deces, etc.)"><Inp value={evtTxt} onChange={e=>setEvtTxt(e.target.value)} placeholder="Ex: Bapteme bebe le 12 Juil" maxLength={80} autoFocus/></Fld>
         <div style={{display:"flex",gap:10}}>
           <Btn onClick={saveEvt}>Enregistrer</Btn>
-          {evtM.evenement&&<button onClick={()=>{setEvtTxt("");saveEvt();}} style={{flex:1,background:"transparent",border:"1px solid #E0526A",borderRadius:14,padding:"13px",color:"#FB7185",fontWeight:700,fontSize:14,cursor:"pointer"}}>Retirer</button>}
+          {evtM.evenement&&<button onClick={()=>{setEvtTxt("");saveEvt("");}} style={{flex:1,background:"transparent",border:"1px solid #E0526A",borderRadius:14,padding:"13px",color:"#FB7185",fontWeight:700,fontSize:14,cursor:"pointer"}}>Retirer</button>}
         </div>
       </Modal>}
 
@@ -3298,7 +3324,7 @@ THT - Tontine Habi Traore`;
           {[["Total collecté ce cycle",fmtFCFA(collecte)],["Total cotisations (calcul auto)",fmtFCFA(cagnotteTour)],["Caisse sociale",fmtFCFA(groupe.caisseSociale)],["Taux ponctualite",`${taux}%`],["Membres à jour",`${aJour.length}/${groupe.membres.length}`],["Prochain tour",groupe.prochainTour],["Cycles restants",groupe.totalCycles-groupe.cycle],["Total fin de cycle",fmtFCFA(groupe.membres.reduce((s,m)=>s+montantDu(m),0)*groupe.totalCycles)],["Dettes cumulees (cycles precedents)",fmtFCFA(groupe.membres.reduce((s,m)=>s+(m.dette||0),0))]].map(([l,v])=><div key={l} style={{display:"flex",justifyContent:"space-between",padding:"9px 0",borderBottom:"1px solid rgba(255,255,255,0.09)"}}><span style={{color:"#97A3C9",fontSize:13}}>{l}</span><span style={{color:"#F5F2EA",fontWeight:700,fontSize:13}}>{v}</span></div>)}
         </div>
         <p style={{color:"#97A3C9",fontSize:12,fontWeight:700,marginBottom:8}}>SUIVI PAR MEMBRE</p>
-        {groupe.membres.map(m=><div key={m.id} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:"1px solid rgba(255,255,255,0.09)"}}><div style={{display:"flex",alignItems:"center",gap:10}}><Avatar prenom={m.prenom} size={32}/><p style={{margin:0,color:"#F5F2EA",fontSize:13}}>{m.prenom}</p></div><div style={{textAlign:"right"}}><p style={{margin:0,color:"#E8B04B",fontSize:12,fontWeight:700}}>{fmtFCFA(m.cyclesPaies*montantDu(m))}</p><p style={{margin:0,color:"#97A3C9",fontSize:11}}>{m.cyclesPaies}/{m.cyclesTotal} cycles{m.montantPerso?` - ${fmtFCFA(m.montantPerso)}/cycle`:""}</p></div></div>)}
+        {groupe.membres.map(m=><div key={m.id} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:"1px solid rgba(255,255,255,0.09)"}}><div style={{display:"flex",alignItems:"center",gap:10}}><Avatar prenom={m.prenom} size={32}/><p style={{margin:0,color:"#F5F2EA",fontSize:13}}>{m.prenom}</p></div><div style={{textAlign:"right"}}><p style={{margin:0,color:"#E8B04B",fontSize:12,fontWeight:700}}>{fmtFCFA(m.cyclesPaies*montantDu(m))}</p><p style={{margin:0,color:"#97A3C9",fontSize:11}}>{m.cyclesPaies}/{groupe.totalCycles} cycles{m.montantPerso?` - ${fmtFCFA(m.montantPerso)}/cycle`:""}</p></div></div>)}
         <Btn onClick={exporterRapportPDF}>Exporter rapport PDF</Btn>
       </div>}
 
@@ -3367,7 +3393,7 @@ THT - Tontine Habi Traore`;
           </div>
           <div style={{display:"flex",justifyContent:"space-between",marginBottom:6}}>
             <span style={{color:"#97A3C9",fontSize:13}}>Cycles payes</span>
-            <span style={{color:"#34D399",fontWeight:700}}>{histoM.cyclesPaies} / {histoM.cyclesTotal}</span>
+            <span style={{color:"#34D399",fontWeight:700}}>{histoM.cyclesPaies} / {groupe.totalCycles}</span>
           </div>
           <div style={{display:"flex",justifyContent:"space-between"}}>
             <span style={{color:"#97A3C9",fontSize:13}}>Fiabilite</span>
@@ -3406,7 +3432,7 @@ THT - Tontine Habi Traore`;
           <p style={{margin:"0 0 8px",color:"#E8B04B",fontWeight:800,fontSize:13}}>Devis automatique</p>
           <div style={{display:"flex",justifyContent:"space-between",marginBottom:4}}><span style={{color:"#97A3C9",fontSize:12}}>Total paye</span><span style={{color:"#34D399",fontWeight:700}}>{fmtFCFA(histoM.versements||0)}</span></div>
           <div style={{display:"flex",justifyContent:"space-between",marginBottom:4}}><span style={{color:"#97A3C9",fontSize:12}}>Paiements en retard</span><span style={{color:"#FB7185",fontWeight:700}}>{(histoM.historique||[]).filter(h=>h.statut==="retard").length} fois</span></div>
-          <div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:"#97A3C9",fontSize:12}}>Taux de ponctualite</span><span style={{color:"#E8B04B",fontWeight:700}}>{histoM.cyclesTotal>0?Math.round((histoM.cyclesPaies/histoM.cyclesTotal)*100):0}%</span></div>
+          <div style={{display:"flex",justifyContent:"space-between"}}><span style={{color:"#97A3C9",fontSize:12}}>Taux de ponctualite</span><span style={{color:"#E8B04B",fontWeight:700}}>{Math.min(100,Math.round((histoM.cyclesPaies/Math.max(1,groupe.cycle||1))*100))}%</span></div>
         </div>
       </Modal>}
 

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THT — Nouveau design complet (style A « Clair & simple »)</title>
+<style>
+:root{
+  --fond:#FBF8F2; --carte:#FFFFFF; --encre:#1F2430; --gris:#6B6F7B; --ligne:#EEE6D8;
+  --or:#E8B04B; --or-fonce:#B57A14; --or-pale:#FFF4DC;
+  --vert:#2E9E6A; --vert-pale:#E7F5EE; --vert-fonce:#2E7D55;
+  --rouge:#C0392B; --rouge-pale:#FDECEC; --nuit:#1F2430;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#E9E5DC;color:var(--encre);padding:28px 16px 70px}
+.intro{max-width:1220px;margin:0 auto 26px}
+.intro h1{font-size:28px;margin-bottom:8px}
+.intro p{font-size:15px;color:#555;line-height:1.6;max-width:820px}
+h2.part{max-width:1220px;margin:40px auto 6px;font-size:22px}
+p.part{max-width:1220px;margin:0 auto 18px;color:#555;font-size:15px;line-height:1.5}
+.grid{display:flex;flex-wrap:wrap;gap:30px;justify-content:center;max-width:1220px;margin:0 auto}
+.col{width:330px}
+.col h3{font-size:17px;margin-bottom:3px}
+.col .why{font-size:13.5px;color:#555;line-height:1.45;margin-bottom:12px;min-height:58px}
+
+/* ---------- LOGOS ---------- */
+.logos{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;max-width:1220px;margin:0 auto}
+.logo-card{width:370px;background:#fff;border-radius:22px;padding:22px;box-shadow:0 6px 20px rgba(0,0,0,.07)}
+.logo-card h3{font-size:18px;margin-bottom:4px}
+.logo-card p{font-size:14px;color:#555;line-height:1.45;margin-bottom:16px;min-height:60px}
+.logo-row{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+.app-icon{width:96px;height:96px;border-radius:24px;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.15);flex:0 0 auto}
+.wordmark{font-weight:900;font-size:34px;letter-spacing:-.5px;line-height:1}
+.wordmark small{display:block;font-size:12px;font-weight:600;color:var(--gris);letter-spacing:.3px;margin-top:6px}
+.minis{display:flex;gap:10px;align-items:center}
+.minis span{font-size:12px;color:var(--gris)}
+
+/* ---------- TELEPHONE ---------- */
+.phone{width:330px;height:700px;border-radius:38px;overflow:hidden;position:relative;box-shadow:0 18px 44px rgba(0,0,0,.22);border:8px solid #111;background:var(--fond)}
+.scr{height:100%;overflow-y:auto;padding-bottom:86px}
+.scr::-webkit-scrollbar{display:none}
+.scr.nonav{padding-bottom:24px}
+.money{font-variant-numeric:tabular-nums}
+.hd{padding:24px 18px 8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hd .back{width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--ligne);display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+.hd .tt{flex:1;min-width:0}
+.hd .tt b{display:block;font-size:20px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .tt span{font-size:14px;color:var(--gris)}
+.av{width:44px;height:44px;border-radius:50%;background:#F2C66D;display:grid;place-items:center;font-weight:800;font-size:17px;flex:0 0 auto;color:var(--encre)}
+.av.s{width:40px;height:40px;font-size:15px}
+.card{margin:0 14px 12px;background:var(--carte);border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.card.hl{border:2px solid var(--or)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.t{font-size:17px;font-weight:800}
+.s{font-size:14px;color:var(--gris);margin-top:3px;line-height:1.35}
+.lb{font-size:14px;color:var(--gris);font-weight:600}
+.big{font-size:32px;font-weight:900;margin:4px 0}
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:15px;font-size:17px;font-weight:800;background:var(--nuit);color:#fff;text-align:center}
+.btn.or{background:var(--or);color:var(--encre)}
+.btn.ghost{background:#fff;color:var(--encre);border:2px solid var(--ligne)}
+.btn.sm{padding:11px;font-size:15px;border-radius:13px}
+.btns{display:flex;gap:10px}
+.btns .btn{flex:1}
+.sec{padding:16px 18px 8px;font-size:17px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.sec a{font-size:14px;color:var(--or-fonce);text-decoration:none;font-weight:700}
+.bar{height:10px;border-radius:9px;background:#EFEAE0;margin:12px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--vert);border-radius:9px}
+.tag{font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--vert-pale);color:var(--vert-fonce);white-space:nowrap}
+.tag.r{background:var(--rouge-pale);color:var(--rouge)}
+.tag.o{background:var(--or-pale);color:var(--or-fonce)}
+.tag.g{background:#F1EEE8;color:var(--gris)}
+.add{margin:4px 14px 12px;border:2px dashed #D9CFBE;border-radius:18px;padding:15px;text-align:center;font-size:16px;font-weight:700;color:#8A7A5C}
+.nav{position:absolute;left:0;right:0;bottom:0;height:74px;display:flex;align-items:center;justify-content:space-around;padding-bottom:8px;background:#fff;border-top:1px solid var(--ligne);color:#8B8F9A}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:600}
+.nav svg{width:24px;height:24px}
+.nav .on{color:var(--or-fonce)}
+.tabs{display:flex;gap:6px;margin:6px 14px 12px;background:#F1EEE8;border-radius:14px;padding:4px}
+.tabs div{flex:1;text-align:center;padding:10px 2px;border-radius:11px;font-size:13.5px;font-weight:700;color:var(--gris);white-space:nowrap}
+.tabs .on{background:#fff;color:var(--encre);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.field{margin:0 18px 14px}
+.field label{display:block;font-size:15px;font-weight:700;margin-bottom:6px}
+.inp{background:#fff;border:2px solid var(--ligne);border-radius:14px;padding:14px;font-size:16px;color:#A8A39A}
+.inp.f{border-color:var(--or);color:var(--encre)}
+.pin{display:flex;gap:10px}
+.pin div{flex:1;height:58px;border-radius:14px;background:#fff;border:2px solid var(--ligne);display:grid;place-items:center;font-size:26px;font-weight:900}
+.pin div.f{border-color:var(--or)}
+.chips{display:flex;gap:8px;margin:0 18px 14px;flex-wrap:wrap}
+.chip{padding:10px 14px;border-radius:12px;background:#fff;border:2px solid var(--ligne);font-size:15px;font-weight:700}
+.chip.on{background:var(--nuit);border-color:var(--nuit);color:#fff}
+.mem{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ligne)}
+.mem:last-child{border-bottom:none}
+.mem .info{flex:1;min-width:0}
+.mem .n{font-size:16px;font-weight:700}
+.chk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:900;flex:0 0 auto}
+.chk.ok{background:var(--vert);color:#fff}
+.chk.no{background:#fff;border:2px solid #E3B4AE;color:var(--rouge)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:10px 18px 22px;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+.sheet .grip{width:44px;height:5px;border-radius:9px;background:#DDD5C6;margin:0 auto 14px}
+.dim{position:absolute;inset:0;background:rgba(31,36,48,.45)}
+.list-it{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--ligne);font-size:16px;font-weight:700}
+.list-it:last-child{border-bottom:none}
+.list-it .ic{width:42px;height:42px;border-radius:12px;background:var(--or-pale);display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+.list-it .ch{margin-left:auto;color:#B9B2A5;font-size:20px}
+.list-it small{display:block;font-size:13px;color:var(--gris);font-weight:500;margin-top:2px}
+.bub{max-width:80%;padding:12px 14px;border-radius:18px;font-size:15px;line-height:1.45;margin:0 14px 10px}
+.bub.me{margin-left:auto;background:var(--nuit);color:#fff;border-bottom-right-radius:6px}
+.bub.ai{background:#fff;border-bottom-left-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.compose{position:absolute;left:0;right:0;bottom:74px;padding:10px 12px;background:var(--fond);display:flex;gap:8px}
+.compose .inp{flex:1;padding:12px 14px;border-radius:24px}
+.compose .send{width:48px;height:48px;border-radius:50%;background:var(--or);display:grid;place-items:center;font-size:20px}
+.sugg{display:flex;gap:8px;overflow-x:auto;padding:0 14px 10px}
+.sugg span{flex:0 0 auto;background:#fff;border:2px solid var(--ligne);border-radius:99px;padding:8px 12px;font-size:14px;font-weight:600}
+.ok-ic{width:84px;height:84px;border-radius:50%;background:var(--vert-pale);display:grid;place-items:center;margin:0 auto 14px;font-size:40px;color:var(--vert)}
+.pay{display:flex;gap:10px}
+.pay div{flex:1;border-radius:14px;padding:13px 6px;text-align:center;font-weight:800;font-size:15px}
+.om{background:#FF7900;color:#fff}.wv{background:#1DC4FF;color:#06283D}.mv{background:#0057A8;color:#fff}
+.splash{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:18px}
+.dots i{width:8px;height:8px;border-radius:5px;background:#DDD5C6}
+.dots i.on{width:24px;background:var(--or)}
+.banner{margin:0 14px 12px;background:var(--nuit);color:#fff;border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.banner b{display:block;font-size:15px}
+.banner span{font-size:13px;opacity:.8}
+footer{max-width:1220px;margin:44px auto 0;font-size:15px;color:#444;line-height:1.7;background:#fff;border-radius:18px;padding:22px 26px}
+footer h3{margin-bottom:8px}
+footer li{margin-left:20px}
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>THT — Nouveau design complet</h1>
+  <p>Toute l'application dans le style choisi (A « Clair & simple ») : fond crème, gros textes, un bouton principal par écran, vraies icônes. <b>Aucune fonction n'est supprimée</b> : les moins utilisées sont rangées dans « Plus ». Les noms et montants sont des exemples. Faites défiler chaque téléphone pour voir la suite de l'écran.</p>
+</div>
+
+<!-- =================================================== LOGOS -->
+<h2 class="part">1. Le nouveau logo — 3 propositions</h2>
+<p class="part">Chaque logo est montré en icône d'application (sur l'écran du téléphone) et avec le nom. Choisissez-en un, ou demandez un mélange.</p>
+<div class="logos">
+
+  <div class="logo-card">
+    <h3>Logo 1 — « Le cercle »</h3>
+    <p>Des personnes en cercle qui se tiennent : c'est le principe même de la tontine (chacun reçoit à son tour). Simple, chaleureux, reconnaissable même tout petit.</p>
+    <div class="logo-row">
+      <div class="app-icon" style="background:#1F2430">
+        <svg width="66" height="66" viewBox="0 0 64 64">
+          <g fill="#E8B04B">
+            <circle cx="32" cy="9" r="6"/><circle cx="52" cy="21" r="6"/><circle cx="52" cy="43" r="6"/>
+            <circle cx="32" cy="55" r="6"/><circle cx="12" cy="43" r="6"/><circle cx="12" cy="21" r="6"/>
+          </g>
+          <circle cx="32" cy="32" r="19" fill="none" stroke="#E8B04B" stroke-width="3.5"/>
+          <circle cx="32" cy="32" r="8" fill="#FBF8F2"/>
+        </svg>
+      </div>
+      <div class="wordmark">THT<small>Ta tontine, en confiance</small></div>
+    </div>
+    <div class="minis"><div class="app-icon" style="width:40px;height:40px;border-radius:11px;background:#1F2430"><svg width="28" height="28" viewBox="0 0 64 64"><g fill="#E8B04B"><circle cx="32" cy="9" r="6"/><circle cx="52" cy="21" r="6"/><circle cx="52" cy="43" r="6"/><circle cx="32" cy="55" r="6"/><circle cx="12" cy="43" r="6"/><circle cx="12" cy="21" r="6"/></g><circle cx="32" cy="32" r="19" fill="none" stroke="#E8B04B" stroke-width="3.5"/><circle cx="32" cy="32" r="8" fill="#FBF8F2"/></svg></div><span>Taille notification</span></div>
+  </div>
+
+  <div class="logo-card">
+    <h3>Logo 2 — « Le canari »</h3>
+    <p>Le canari (jarre) où l'on garde son épargne, dessiné en ligne moderne avec une pièce qui tombe dedans. Très parlant pour l'épargne et l'Afrique de l'Ouest.</p>
+    <div class="logo-row">
+      <div class="app-icon" style="background:#E8B04B">
+        <svg width="66" height="66" viewBox="0 0 64 64">
+          <circle cx="32" cy="10" r="6.5" fill="#1F2430"/>
+          <path d="M22 22h20v4c6 3 10 9 10 16 0 10-9 16-20 16S12 52 12 42c0-7 4-13 10-16z" fill="#1F2430"/>
+          <path d="M18 40c4 3 8 4 14 4s10-1 14-4" stroke="#E8B04B" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="wordmark">THT<small>Tontine · Épargne · Cagnotte</small></div>
+    </div>
+    <div class="minis"><div class="app-icon" style="width:40px;height:40px;border-radius:11px;background:#E8B04B"><svg width="28" height="28" viewBox="0 0 64 64"><circle cx="32" cy="10" r="6.5" fill="#1F2430"/><path d="M22 22h20v4c6 3 10 9 10 16 0 10-9 16-20 16S12 52 12 42c0-7 4-13 10-16z" fill="#1F2430"/></svg></div><span>Taille notification</span></div>
+  </div>
+
+  <div class="logo-card">
+    <h3>Logo 3 — « Le T qui tourne »</h3>
+    <p>Un « T » au centre d'une flèche circulaire dorée : l'argent qui tourne entre les membres. Plus « moderne / banque », très net sur les petits écrans.</p>
+    <div class="logo-row">
+      <div class="app-icon" style="background:#FBF8F2;border:2px solid #EEE6D8">
+        <svg width="66" height="66" viewBox="0 0 64 64">
+          <path d="M52 22A22 22 0 1 0 54 36" fill="none" stroke="#E8B04B" stroke-width="6" stroke-linecap="round"/>
+          <path d="M46 14l8 8-11 3z" fill="#E8B04B"/>
+          <path d="M21 22h22v7h-7.5v17h-7V29H21z" fill="#1F2430"/>
+        </svg>
+      </div>
+      <div class="wordmark">THT<small>Tontine Habi Traoré</small></div>
+    </div>
+    <div class="minis"><div class="app-icon" style="width:40px;height:40px;border-radius:11px;background:#FBF8F2;border:1px solid #EEE6D8"><svg width="28" height="28" viewBox="0 0 64 64"><path d="M52 22A22 22 0 1 0 54 36" fill="none" stroke="#E8B04B" stroke-width="6" stroke-linecap="round"/><path d="M46 14l8 8-11 3z" fill="#E8B04B"/><path d="M21 22h22v7h-7.5v17h-7V29H21z" fill="#1F2430"/></svg></div><span>Taille notification</span></div>
+  </div>
+</div>
+
+<!-- =================================================== ENTREE -->
+<h2 class="part">2. Entrée dans l'application</h2>
+<p class="part">Démarrage plus court (moins d'attente), inscription en 3 petites étapes au lieu d'un long formulaire, et des cases de code PIN bien visibles. Les champs ne dépassent plus de l'écran.</p>
+<div class="grid">
+
+<div class="col"><h3>Accueil / présentation</h3><p class="why">Une seule phrase claire, deux gros boutons. La langue se choisit en haut.</p>
+<div class="phone"><div class="scr nonav">
+  <div style="display:flex;justify-content:flex-end;padding:22px 18px 0"><span class="chip" style="padding:7px 12px;font-size:14px">🌍 Français ▾</span></div>
+  <div class="splash" style="height:auto;padding-top:70px">
+    <div class="app-icon" style="background:#1F2430;width:110px;height:110px;border-radius:28px"><svg width="74" height="74" viewBox="0 0 64 64"><g fill="#E8B04B"><circle cx="32" cy="9" r="6"/><circle cx="52" cy="21" r="6"/><circle cx="52" cy="43" r="6"/><circle cx="32" cy="55" r="6"/><circle cx="12" cy="43" r="6"/><circle cx="12" cy="21" r="6"/></g><circle cx="32" cy="32" r="19" fill="none" stroke="#E8B04B" stroke-width="3.5"/><circle cx="32" cy="32" r="8" fill="#FBF8F2"/></svg></div>
+    <div style="font-size:34px;font-weight:900;margin-top:22px">THT</div>
+    <p class="s" style="font-size:17px;margin-top:10px">Gérez votre tontine, vos cagnottes et votre épargne, simplement et en confiance.</p>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+  <div style="padding:60px 18px 0;display:grid;gap:12px">
+    <div class="btn">Créer mon compte</div>
+    <div class="btn ghost">J'ai déjà un compte</div>
+  </div>
+</div></div></div>
+
+<div class="col"><h3>Inscription (étape 1 sur 3)</h3><p class="why">Une question à la fois : prénom → téléphone → code PIN. Barre de progression en haut.</p>
+<div class="phone"><div class="scr nonav">
+  <div class="hd"><div class="back">←</div><div class="tt"><b>Créer mon compte</b><span>Étape 1 sur 3</span></div></div>
+  <div style="margin:4px 18px 22px;display:flex;gap:6px"><i style="flex:1;height:6px;border-radius:5px;background:var(--or)"></i><i style="flex:1;height:6px;border-radius:5px;background:#E4DDD0"></i><i style="flex:1;height:6px;border-radius:5px;background:#E4DDD0"></i></div>
+  <div style="text-align:center;margin-bottom:20px"><div class="av" style="width:92px;height:92px;margin:0 auto;font-size:34px;background:#F1EEE8;color:#B9B2A5">📷</div><p class="s">Photo (facultatif)</p></div>
+  <div class="field"><label>Votre prénom</label><div class="inp f">Fatoumata</div></div>
+  <div class="field"><label>Code de parrainage <span style="color:var(--gris);font-weight:500">(facultatif)</span></label><div class="inp">Ex : A1B2C3D4</div></div>
+  <div style="padding:30px 18px 0"><div class="btn">Continuer</div></div>
+</div></div></div>
+
+<div class="col"><h3>Connexion</h3><p class="why">Numéro avec le drapeau du pays, puis 4 grandes cases pour le code PIN. Lien « Code oublié ? » visible.</p>
+<div class="phone"><div class="scr nonav">
+  <div class="hd"><div class="back">←</div><div class="tt"><b>Connexion</b><span>Content de vous revoir</span></div></div>
+  <div class="field" style="margin-top:20px"><label>Numéro de téléphone</label><div style="display:flex;gap:8px"><div class="inp f" style="flex:0 0 auto;color:var(--encre)">🇲🇱 +223 ▾</div><div class="inp f" style="flex:1;color:var(--encre)">76 12 34 56</div></div></div>
+  <div class="field"><label>Code PIN</label><div class="pin"><div class="f">•</div><div class="f">•</div><div class="f">•</div><div></div></div></div>
+  <p style="margin:0 18px 26px;font-size:15px;color:var(--or-fonce);font-weight:700">Code oublié ?</p>
+  <div style="padding:0 18px"><div class="btn">Se connecter</div></div>
+  <p class="s" style="text-align:center;margin-top:18px">Pas encore de compte ? <b style="color:var(--encre)">S'inscrire</b></p>
+  <p class="s" style="text-align:center;margin-top:60px;font-size:13px">🔒 Après 5 codes faux, le compte est bloqué 15 minutes.</p>
+</div></div></div>
+</div>
+
+<!-- =================================================== ACCUEIL -->
+<h2 class="part">3. Accueil et tontine</h2>
+<p class="part">L'écran d'une tontine passe de 10 onglets et 6 chiffres à <b>3 onglets</b> (Membres, Paiements, Discussion) et <b>1 bouton « Plus »</b> qui contient tout le reste (tirage, bureau, prêts, réunions, événements, tâches, rapport, PDF).</p>
+<div class="grid">
+
+<div class="col"><h3>Accueil</h3><p class="why">La maquette A que vous avez choisie : votre prochaine cotisation en premier, puis vos tontines.</p>
+<div class="phone"><div class="scr">
+  <div class="hd"><div class="tt"><span>Bonjour 👋</span><b style="font-size:24px">Aminata</b></div><div class="av">A</div></div>
+  <div class="card hl">
+    <div class="lb">Ta prochaine cotisation</div>
+    <div class="big money">25 000 FCFA</div>
+    <div style="font-size:15px;color:#B25E00;font-weight:700;margin-bottom:14px">⏰ À payer dans 3 jours (vendredi)</div>
+    <div class="btn">Payer maintenant</div>
+  </div>
+  <div class="sec">Mes tontines <a href="#">Tout voir</a></div>
+  <div class="card">
+    <div class="row"><div><div class="t">Tontine des Mamans</div><div class="s">Cycle 4 sur 12 · Mensuel</div></div><span class="tag">À jour ✓</span></div>
+    <div class="bar"><i style="width:75%"></i></div>
+    <div class="row"><span class="s money">225 000 / 300 000 FCFA</span><span class="s" style="color:var(--vert-fonce);font-weight:700">9 sur 12</span></div>
+  </div>
+  <div class="card">
+    <div class="row"><div><div class="t">Famille Traoré</div><div class="s">Cycle 2 sur 10 · Hebdo</div></div><span class="tag r">1 retard</span></div>
+    <div class="bar"><i style="width:40%;background:var(--or)"></i></div>
+    <div class="row"><span class="s money">40 000 / 100 000 FCFA</span><span class="s">4 sur 10</span></div>
+  </div>
+  <div class="card"><div class="t" style="font-size:16px">🎁 Ce mois, la cagnotte va à</div><div style="font-size:17px;font-weight:800;margin-top:6px">Fatoumata D. <span class="s">· le 30 déc.</span></div></div>
+  <div class="add">＋ Créer une tontine</div>
+</div>
+<div class="nav"><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg>Cagnottes</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 10h14l-1 10H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Épargne</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H8l-4 4z"/></svg>HABY</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</div></div>
+</div></div>
+
+<div class="col"><h3>Tontine (vue organisatrice)</h3><p class="why">Un seul résumé clair, puis la liste des membres avec une grosse coche verte « payé ».</p>
+<div class="phone"><div class="scr">
+  <div class="hd"><div class="back">←</div><div class="tt"><b>Tontine des Mamans</b><span>25 000 FCFA · Mensuel</span></div><div class="back">⚙️</div></div>
+  <div class="card">
+    <div class="row"><div class="lb">Collecté ce cycle</div><span class="tag o">Cycle 4 / 12</span></div>
+    <div class="big money" style="font-size:28px">225 000 <span style="font-size:18px">/ 300 000 FCFA</span></div>
+    <div class="bar"><i style="width:75%"></i></div>
+    <div class="row"><span class="s">9 sur 12 ont payé</span><span class="s">Échéance : 5 janv.</span></div>
+  </div>
+  <div class="banner"><span style="font-size:24px">🎲</span><div style="flex:1"><b>Qui reçoit ce mois ?</b><span>Lancer le tirage au sort</span></div><span style="font-size:20px">›</span></div>
+  <div class="tabs"><div class="on">Membres</div><div>Paiements</div><div>Discussion</div><div>⋯ Plus</div></div>
+  <div class="card" style="padding:6px 16px">
+    <div class="mem"><div class="av s" style="background:#F6D9D5">K</div><div class="info"><div class="n">Kadiatou</div><div class="s">Doit 25 000 FCFA</div></div><div class="chk no">✕</div></div>
+    <div class="mem"><div class="av s" style="background:#FBE6BC">A</div><div class="info"><div class="n">Awa</div><div class="s">A versé 10 000 sur 25 000</div></div><div class="chk no" style="border-color:var(--or);color:var(--or-fonce)">½</div></div>
+    <div class="mem"><div class="av s" style="background:#D6EFE2">M</div><div class="info"><div class="n">Mariam</div><div class="s">Payé le 2 déc.</div></div><div class="chk ok">✓</div></div>
+    <div class="mem"><div class="av s" style="background:#D6EFE2">B</div><div class="info"><div class="n">Binta</div><div class="s">Payé le 1 déc.</div></div><div class="chk ok">✓</div></div>
+  </div>
+  <div style="padding:0 14px 12px" class="btns"><div class="btn sm or">＋ Ajouter un membre</div><div class="btn sm ghost">📣 Rappeler (3)</div></div>
+</div>
+<div class="nav"><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg>Cagnottes</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 10h14l-1 10H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Épargne</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H8l-4 4z"/></svg>HABY</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</div></div>
+</div></div>
+
+<div class="col"><h3>Enregistrer un paiement</h3><p class="why">On touche un membre : une fenêtre s'ouvre du bas. Montant pré-rempli, photo de preuve, reçu WhatsApp.</p>
+<div class="phone"><div class="scr" style="filter:blur(1px)">
+  <div class="hd"><div class="back">←</div><div class="tt"><b>Tontine des Mamans</b><span>25 000 FCFA · Mensuel</span></div></div>
+  <div class="card" style="height:160px"></div><div class="card" style="height:260px"></div>
+</div>
+<div class="dim"></div>
+<div class="sheet">
+  <div class="grip"></div>
+  <div class="row" style="margin-bottom:14px"><div style="display:flex;gap:12px;align-items:center"><div class="av" style="background:#FBE6BC">A</div><div><div class="t">Awa</div><div class="s">Reste à payer : 15 000 FCFA</div></div></div></div>
+  <div style="font-size:15px;font-weight:700;margin-bottom:6px">Montant reçu</div>
+  <div class="inp f" style="font-size:24px;font-weight:900;color:var(--encre);margin-bottom:10px">15 000 FCFA</div>
+  <div class="chips" style="margin:0 0 12px"><span class="chip on">Tout (15 000)</span><span class="chip">Une partie</span></div>
+  <div style="font-size:15px;font-weight:700;margin-bottom:6px">Moyen</div>
+  <div class="chips" style="margin:0 0 14px"><span class="chip on">Orange Money</span><span class="chip">Wave</span><span class="chip">Espèces</span></div>
+  <div class="inp" style="text-align:center;border-style:dashed;margin-bottom:14px">📷 Ajouter la photo de preuve</div>
+  <div class="btn">Valider le paiement</div>
+</div>
+</div></div>
+
+<div class="col"><h3>Menu « Plus »</h3><p class="why">Toutes les autres fonctions de la tontine, rangées avec une icône et une phrase d'explication.</p>
+<div class="phone"><div class="scr">
+  <div class="hd"><div class="back">←</div><div class="tt"><b>Plus d'options</b><span>Tontine des Mamans</span></div></div>
+  <div class="card" style="padding:4px 16px">
+    <div class="list-it"><div class="ic">🎲</div><div>Tirage au sort<small>Qui reçoit la cagnotte</small></div><span class="ch">›</span></div>
+    <div class="list-it"><div class="ic">🏛️</div><div>Bureau et élections<small>Présidente, trésorière…</small></div><span class="ch">›</span></div>
+    <div class="list-it"><div class="ic">💵</div><div>Prêts<small>Demandes et remboursements</small></div><span class="ch">›</span></div>
+    <div class="list-it"><div class="ic">🏦</div><div>Caisse sociale<small>Solde : 18 500 FCFA</small></div><span class="ch">›</span></div>
+    <div class="list-it"><div class="ic">📝</div><div>Réunions<small>Comptes rendus</small></div><span class="ch">›</span></div>
+    <div class="list-it"><div class="ic">🎉</div><div>Événements<small>Mariages, baptêmes, deuils</small></div><span class="ch">›</span></div>
+    <div class="list-it"><div class="ic">✅</div><div>Tâches<small>À faire pour le groupe</small></div><span class="ch">›</span></div>
+    <div class="list-it"><div class="ic">📊</div><div>Rapport et PDF<small>Bilan à partager</small></div><span class="ch">›</span></div>
+  </div>
+  <div class="card" style="padding:4px 16px">
+    <div class="list-it"><div class="ic">✏️</div><div>Modifier la tontine</div><span class="ch">›</span></div>
+    <div class="list-it"><div class="ic">🔄</div><div>Clôturer le cycle</div><span class="ch">›</span></div>
+    <div class="list-it" style="color:var(--rouge)"><div class="ic" style="background:var(--rouge-pale)">🗑️</div><div>Supprimer la tontine</div><span class="ch">›</span></div>
+  </div>
+</div>
+<div class="nav"><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg>Cagnottes</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 10h14l-1 10H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Épargne</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H8l-4 4z"/></svg>HABY</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</div></div>
+</div></div>
+
+<div class="col"><h3>Tontine (vue membre)</h3><p class="why">Ce que voit un membre : ce qu'il doit, les boutons pour payer, son tour, et l'état du groupe.</p>
+<div class="phone"><div class="scr">
+  <div class="hd"><div class="back">←</div><div class="tt"><b>Famille Traoré</b><span>Organisée par Habi</span></div></div>
+  <div class="card hl">
+    <div class="lb">Ta part ce cycle</div>
+    <div class="big money">10 000 FCFA</div>
+    <div style="font-size:15px;color:#B25E00;font-weight:700;margin-bottom:14px">⏰ Avant le 12 décembre</div>
+    <div class="pay"><div class="om">Orange Money</div><div class="wv">Wave</div></div>
+    <p class="s" style="text-align:center;margin-top:12px">Déjà payé à la main ? <b style="color:var(--encre)">Envoyer ma preuve</b></p>
+  </div>
+  <div class="card"><div class="row"><div><div class="lb">Mon tour de recevoir</div><div class="t" style="margin-top:4px">Mars 2027</div></div><div class="tag o">Tour 7 sur 10</div></div></div>
+  <div class="card">
+    <div class="row"><div class="lb">Le groupe ce cycle</div><span class="s">4 sur 10 ont payé</span></div>
+    <div class="bar"><i style="width:40%;background:var(--or)"></i></div>
+    <div class="s money">40 000 / 100 000 FCFA collectés</div>
+  </div>
+  <div class="tabs"><div class="on">Membres</div><div>Discussion</div><div>⋯ Plus</div></div>
+</div>
+<div class="nav"><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg>Cagnottes</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 10h14l-1 10H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Épargne</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H8l-4 4z"/></svg>HABY</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</div></div>
+</div></div>
+
+<div class="col"><h3>Créer une tontine</h3><p class="why">Questions simples avec des boutons au lieu de champs à taper quand c'est possible.</p>
+<div class="phone"><div class="scr nonav">
+  <div class="hd"><div class="back">✕</div><div class="tt"><b>Nouvelle tontine</b></div></div>
+  <div class="field"><label>Nom de la tontine</label><div class="inp f" style="color:var(--encre)">Tontine des Mamans</div></div>
+  <div class="field"><label>Montant par personne</label><div class="inp f" style="color:var(--encre);font-size:20px;font-weight:800">25 000 FCFA</div></div>
+  <div style="font-size:15px;font-weight:700;margin:0 18px 6px">Tous les…</div>
+  <div class="chips"><span class="chip">Semaine</span><span class="chip">2 semaines</span><span class="chip on">Mois</span></div>
+  <div class="field"><label>Premier paiement le</label><div class="inp" style="color:var(--encre)">📅 5 janvier 2027</div></div>
+  <div style="font-size:15px;font-weight:700;margin:0 18px 6px">Où recevoir l'argent ? <span style="color:var(--gris);font-weight:500">(au moins 1)</span></div>
+  <div class="field"><div class="inp f" style="color:var(--encre)">🟠 Orange Money : 70 11 11 11</div></div>
+  <div class="field"><div class="inp">🔵 Wave : ajouter un numéro</div></div>
+  <div style="padding:6px 18px 0"><div class="btn">Créer ma tontine</div></div>
+</div></div></div>
+</div>
+
+<!-- =================================================== AUTRES -->
+<h2 class="part">4. Cagnottes, épargne, HABY, profil</h2>
+<p class="part">Même style partout : gros chiffres, un bouton principal, plus de petites lettres grises illisibles.</p>
+<div class="grid">
+
+<div class="col"><h3>Cagnottes</h3><p class="why">Liste des collectes (mariage, santé…) avec la barre de progression et le bouton partager.</p>
+<div class="phone"><div class="scr">
+  <div class="hd"><div class="tt"><b style="font-size:24px">Cagnottes</b><span>Collectes pour une occasion</span></div></div>
+  <div class="card">
+    <div class="row"><div class="t">Mariage de Fatoumata</div><span class="tag">Ouverte</span></div>
+    <div class="bar"><i style="width:62%;background:var(--or)"></i></div>
+    <div class="row"><span class="s money"><b style="color:var(--encre)">124 000</b> / 200 000 FCFA</span><span class="s">18 dons</span></div>
+    <div class="btns" style="margin-top:12px"><div class="btn sm" style="background:#25D366;color:#fff">Partager WhatsApp</div><div class="btn sm ghost">Voir</div></div>
+  </div>
+  <div class="card">
+    <div class="row"><div class="t">Soins de Maman Awa</div><span class="tag g">Clôturée</span></div>
+    <div class="bar"><i style="width:100%"></i></div>
+    <div class="s money"><b style="color:var(--encre)">85 000</b> / 80 000 FCFA · objectif atteint 🎉</div>
+  </div>
+  <div class="add">＋ Nouvelle cagnotte</div>
+</div>
+<div class="nav"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</div><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg>Cagnottes</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 10h14l-1 10H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Épargne</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H8l-4 4z"/></svg>HABY</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</div></div>
+</div></div>
+
+<div class="col"><h3>Page publique de don</h3><p class="why">Ce que voit un proche qui reçoit le lien WhatsApp, sans compte : donner en 30 secondes.</p>
+<div class="phone"><div class="scr nonav">
+  <div style="text-align:center;padding:26px 18px 10px"><div class="app-icon" style="background:#1F2430;width:54px;height:54px;border-radius:15px;margin:0 auto"><svg width="36" height="36" viewBox="0 0 64 64"><g fill="#E8B04B"><circle cx="32" cy="9" r="6"/><circle cx="52" cy="21" r="6"/><circle cx="52" cy="43" r="6"/><circle cx="32" cy="55" r="6"/><circle cx="12" cy="43" r="6"/><circle cx="12" cy="21" r="6"/></g><circle cx="32" cy="32" r="19" fill="none" stroke="#E8B04B" stroke-width="3.5"/></svg></div></div>
+  <div class="card hl">
+    <div class="t" style="font-size:20px">Mariage de Fatoumata</div>
+    <div class="s">Organisé par Aminata</div>
+    <div class="bar"><i style="width:62%;background:var(--or)"></i></div>
+    <div class="s money"><b style="color:var(--encre)">124 000</b> / 200 000 FCFA · 18 dons</div>
+  </div>
+  <div style="font-size:15px;font-weight:700;margin:6px 18px 8px">Je donne</div>
+  <div class="chips"><span class="chip">2 000</span><span class="chip on">5 000</span><span class="chip">10 000</span><span class="chip">Autre</span></div>
+  <div class="field"><label>Mon prénom</label><div class="inp f" style="color:var(--encre)">Moussa</div></div>
+  <div style="padding:0 18px"><div class="btn">Payer 5 000 FCFA en ligne</div>
+  <p class="s" style="text-align:center;margin-top:12px">Orange Money · Wave · Moov · Carte</p></div>
+</div></div></div>
+
+<div class="col"><h3>Épargne</h3><p class="why">Vos objectifs personnels (moto, rentrée…) avec la progression et un bouton « Ajouter ».</p>
+<div class="phone"><div class="scr">
+  <div class="hd"><div class="tt"><b style="font-size:24px">Mon épargne</b><span>Mettre de côté, petit à petit</span></div></div>
+  <div class="card" style="background:var(--nuit);color:#fff">
+    <div class="lb" style="color:#C9CCD6">Total épargné</div>
+    <div class="big money">185 000 FCFA</div>
+    <div class="s" style="color:#C9CCD6">+ 15 000 ce mois 👏</div>
+  </div>
+  <div class="sec">Mes objectifs</div>
+  <div class="card">
+    <div class="row"><div class="t">🏍️ Moto</div><span class="s money">120 000 / 450 000</span></div>
+    <div class="bar"><i style="width:27%"></i></div>
+    <div class="btns" style="margin-top:10px"><div class="btn sm or">＋ Ajouter</div><div class="btn sm ghost">Retirer</div></div>
+  </div>
+  <div class="card">
+    <div class="row"><div class="t">🎒 Rentrée scolaire</div><span class="s money">65 000 / 80 000</span></div>
+    <div class="bar"><i style="width:81%"></i></div>
+    <div class="btns" style="margin-top:10px"><div class="btn sm or">＋ Ajouter</div><div class="btn sm ghost">Retirer</div></div>
+  </div>
+  <div class="add">＋ Nouvel objectif</div>
+</div>
+<div class="nav"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg>Cagnottes</div><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 10h14l-1 10H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Épargne</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H8l-4 4z"/></svg>HABY</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</div></div>
+</div></div>
+
+<div class="col"><h3>HABY, l'assistante</h3><p class="why">Conversation comme WhatsApp, questions toutes prêtes en un appui, compteur de questions restantes.</p>
+<div class="phone"><div class="scr" style="padding-bottom:150px">
+  <div class="hd"><div class="av" style="background:var(--or)">H</div><div class="tt"><b>HABY</b><span style="color:var(--vert-fonce)">● En ligne · 12 questions restantes</span></div></div>
+  <div class="bub ai">Bonjour Aminata ! 👋 Je peux t'aider avec tes tontines, ton épargne ou un rappel. Que veux-tu faire ?</div>
+  <div class="bub me">Qui est en retard dans Famille Traoré ?</div>
+  <div class="bub ai">6 personnes n'ont pas encore payé ce cycle, dont <b>Kadiatou</b> et <b>Awa</b> (partiel). Veux-tu que je prépare un rappel WhatsApp poli ?</div>
+  <div class="sugg"><span>Oui, prépare le rappel</span><span>Mon prochain paiement ?</span><span>Comment épargner ?</span></div>
+</div>
+<div class="compose"><div class="inp">Écris ta question…</div><div class="send">➤</div></div>
+<div class="nav"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg>Cagnottes</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 10h14l-1 10H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Épargne</div><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H8l-4 4z"/></svg>HABY</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</div></div>
+</div></div>
+
+<div class="col"><h3>Profil</h3><p class="why">Infos du compte, abonnement Premium, langue, parrainage, aide WhatsApp, déconnexion.</p>
+<div class="phone"><div class="scr">
+  <div style="text-align:center;padding:28px 18px 14px"><div class="av" style="width:86px;height:86px;font-size:32px;margin:0 auto">A</div><div class="t" style="font-size:22px;margin-top:10px">Aminata Diarra</div><div class="s">+223 76 12 34 56</div></div>
+  <div class="card" style="background:var(--or-pale);border:2px solid var(--or)">
+    <div class="row"><div><div class="t">⭐ THT Premium</div><div class="s">Actif jusqu'au 8 janvier 2027</div></div><span class="tag o">Actif</span></div>
+  </div>
+  <div class="card" style="padding:4px 16px">
+    <div class="list-it"><div class="ic">👤</div><div>Mes informations</div><span class="ch">›</span></div>
+    <div class="list-it"><div class="ic">🌍</div><div>Langue<small>Français</small></div><span class="ch">›</span></div>
+    <div class="list-it"><div class="ic">🤝</div><div>Parrainer un proche<small>Code : ABC12345 · 3 filleuls</small></div><span class="ch">›</span></div>
+    <div class="list-it"><div class="ic">🔔</div><div>Notifications</div><span class="ch">›</span></div>
+    <div class="list-it"><div class="ic">🔒</div><div>Changer mon code PIN</div><span class="ch">›</span></div>
+    <div class="list-it"><div class="ic">💬</div><div>Aide sur WhatsApp</div><span class="ch">›</span></div>
+  </div>
+  <div class="card" style="padding:4px 16px"><div class="list-it" style="color:var(--rouge)"><div class="ic" style="background:var(--rouge-pale)">↩️</div><div>Se déconnecter</div></div></div>
+</div>
+<div class="nav"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg>Cagnottes</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 10h14l-1 10H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Épargne</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H8l-4 4z"/></svg>HABY</div><div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</div></div>
+</div></div>
+
+<div class="col"><h3>Confirmation (exemple)</h3><p class="why">Après chaque action importante : un écran clair, et un reçu à envoyer sur WhatsApp en un appui.</p>
+<div class="phone"><div class="scr nonav">
+  <div class="splash">
+    <div class="ok-ic">✓</div>
+    <div class="t" style="font-size:24px">Paiement enregistré</div>
+    <p class="s" style="font-size:16px;margin-top:8px">Awa a payé <b style="color:var(--encre)">15 000 FCFA</b><br>Elle est maintenant à jour ✓</p>
+    <div style="width:100%;margin-top:34px;display:grid;gap:12px">
+      <div class="btn" style="background:#25D366">Envoyer le reçu sur WhatsApp</div>
+      <div class="btn ghost">Retour à la tontine</div>
+    </div>
+  </div>
+</div></div></div>
+</div>
+
+<footer>
+  <h3>Ce qui change partout dans l'application</h3>
+  <ul>
+    <li><b>Lisibilité</b> : textes d'au moins 14 px (16 px pour l'important), accents corrigés, vraies icônes (✓ ✕) au lieu des lettres « v » et « x ».</li>
+    <li><b>Simplicité</b> : un seul gros bouton principal par écran ; fenêtres qui s'ouvrent du bas (plus faciles à atteindre avec le pouce).</li>
+    <li><b>Sécurité</b> : une confirmation avant chaque suppression ; blocage après 5 codes PIN faux.</li>
+    <li><b>Vitesse</b> : moins d'effets lourds (flous, animations), chargement plus rapide sur les petits Android.</li>
+    <li><b>Rien n'est perdu</b> : toutes les fonctions et toutes les données actuelles restent.</li>
+  </ul>
+</footer>
+</body>
+</html>

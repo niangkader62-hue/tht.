@@ -1,0 +1,30 @@
+
+===== Pixel 5 =====
+❌ ÉCHEC  | [android] 1.8 « Déjà collecté » compte les acomptes | affiché : 25 000 FCFA (attendu 29 000 FCFA)
+❌ ÉCHEC  | [android] 1.1a La fenêtre « Modifier » affiche le n° Orange Money | champ Orange Money : «  »
+❌ ÉCHEC  | [android] 1.1b « Enregistrer » ne reste pas bloqué | bouton figé sur « Enregistrement... »
+✅ RÉUSSI | [android] 1.1c Rien n'est effacé (date, lien Wave, QR) | date=2027-01-05, lien Wave=https://pay.wave.com/m/test, QR=https://exemple.test/qr.jpg
+❌ ÉCHEC  | [android] 1.4a Cocher « payé » n'ajoute que ce qui manque | versé par Awa : 14000 FCFA (attendu 10 000, pas 14 000)
+✅ RÉUSSI | [android] 1.4b Décocher annule bien le paiement | versé par Awa : 4000 FCFA (attendu 4 000)
+❌ ÉCHEC  | [android] 1.4c Plus de faux « payé » dans l'historique | lignes « payé » restantes : 1 (ajoutées : 1)
+❌ ÉCHEC  | [android] 1.2a Une confirmation est demandée avant de retirer | aucune question, suppression directe
+❌ ÉCHEC  | [android] 1.2b Si on répond « Annuler », personne n'est supprimé | 2 membres encore présents
+❌ ÉCHEC  | [android] 1.9 Le bouton « Retirer » efface l'événement | événement d'Awa après clic : "Bapteme le 12"
+❌ ÉCHEC  | [android] 1.7 Rapport : bon nombre de cycles (sur 6) | 2/5 cycles, 1/5 cycles, 2/5 cycles
+✅ RÉUSSI | [android] Aucune erreur JavaScript | console propre
+
+===== iPhone 13 =====
+❌ ÉCHEC  | [iphone] 1.8 « Déjà collecté » compte les acomptes | affiché : 25 000 FCFA (attendu 29 000 FCFA)
+❌ ÉCHEC  | [iphone] 1.1a La fenêtre « Modifier » affiche le n° Orange Money | champ Orange Money : «  »
+❌ ÉCHEC  | [iphone] 1.1b « Enregistrer » ne reste pas bloqué | bouton figé sur « Enregistrement... »
+✅ RÉUSSI | [iphone] 1.1c Rien n'est effacé (date, lien Wave, QR) | date=2027-01-05, lien Wave=https://pay.wave.com/m/test, QR=https://exemple.test/qr.jpg
+❌ ÉCHEC  | [iphone] 1.4a Cocher « payé » n'ajoute que ce qui manque | versé par Awa : 14000 FCFA (attendu 10 000, pas 14 000)
+✅ RÉUSSI | [iphone] 1.4b Décocher annule bien le paiement | versé par Awa : 4000 FCFA (attendu 4 000)
+❌ ÉCHEC  | [iphone] 1.4c Plus de faux « payé » dans l'historique | lignes « payé » restantes : 1 (ajoutées : 1)
+❌ ÉCHEC  | [iphone] 1.2a Une confirmation est demandée avant de retirer | aucune question, suppression directe
+❌ ÉCHEC  | [iphone] 1.2b Si on répond « Annuler », personne n'est supprimé | 2 membres encore présents
+❌ ÉCHEC  | [iphone] 1.9 Le bouton « Retirer » efface l'événement | événement d'Awa après clic : "Bapteme le 12"
+❌ ÉCHEC  | [iphone] 1.7 Rapport : bon nombre de cycles (sur 6) | 2/5 cycles, 1/5 cycles, 2/5 cycles
+✅ RÉUSSI | [iphone] Aucune erreur JavaScript | console propre
+
+BILAN : 6/24 tests réussis

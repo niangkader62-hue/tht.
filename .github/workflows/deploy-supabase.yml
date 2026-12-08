@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'supabase/functions/**'
+  # Permet aussi de relancer l'envoi a la main depuis l'onglet Actions de GitHub
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -15,6 +17,6 @@ jobs:
         with:
           version: latest
       - name: Deploy all Edge Functions
-        run: supabase functions deploy --project-ref tgcltyibsorhotoiogeu
+        run: supabase functions deploy --project-ref tgcltyibsorhotoiogeu --yes
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}

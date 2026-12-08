@@ -57,12 +57,12 @@ const ETAPES = {
   echec: { lb: "Échec", c: "rose" },
 };
 const TAG = {
-  or: { background: "rgba(232,176,75,.15)", color: "#FFE1A1" },
-  vert: { background: "rgba(52,211,153,.14)", color: "#6EE7B7" },
-  rose: { background: "rgba(251,113,133,.14)", color: "#FDA4AF" },
+  or: { background: "rgba(232,176,75,.15)", color: "#B57A14" },
+  vert: { background: "rgba(46,158,106,.14)", color: "#2E7D55" },
+  rose: { background: "rgba(192,57,43,.14)", color: "#FDA4AF" },
   bleu: { background: "rgba(126,166,255,.14)", color: "#B4CAFF" },
 };
-const DEGRADES = ["#FF8A5B,#D9346B", "#5B8CFF,#3D5BFF", "#34D399,#0E9F6E", "#B07AFF,#7B3DFF", "#FFE1A1,#E8B04B", "#FF8A5B,#E8B04B"];
+const DEGRADES = ["#FF8A5B,#D9346B", "#5B8CFF,#3D5BFF", "#2E9E6A,#0E9F6E", "#B07AFF,#7B3DFF", "#FFE1A1,#E8B04B", "#FF8A5B,#E8B04B"];
 const deux = (n) => String(n).padStart(2, "0");
 const dateHeure = (d) => `${deux(d.getDate())}/${deux(d.getMonth() + 1)}/${d.getFullYear()} à ${deux(d.getHours())}:${deux(d.getMinutes())}:${deux(d.getSeconds())}`;
 const ilYa = (d, maintenant) => {
@@ -76,12 +76,12 @@ const ilYa = (d, maintenant) => {
 const fmt = (n) => (Number(n) || 0).toLocaleString("fr-FR");
 
 const S = {
-  carte: { position: "relative", background: "linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025))", border: "1px solid rgba(255,255,255,.08)", borderRadius: 24, padding: 18, marginTop: 14, boxShadow: "inset 0 1px 0 rgba(255,255,255,.07),0 20px 40px -24px rgba(0,0,0,.6)" },
-  kpi: { borderRadius: 22, padding: 16, background: "linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02))", border: "1px solid rgba(255,255,255,.08)" },
-  kpiLb: { fontSize: 13.5, fontWeight: 700, color: "#97A3C9" },
-  kpiVal: { display: "block", fontFamily: "'Sora','Manrope',sans-serif", fontWeight: 800, fontSize: 26, letterSpacing: "-.02em", marginTop: 4, color: "#F5F2EA" },
+  carte: { position: "relative", background: "linear-gradient(180deg,#F4EFE5,#FFFFFF)", border: "1px solid #EEE6D8", borderRadius: 24, padding: 18, marginTop: 14, boxShadow: "inset 0 1px 0 #F4EFE5,0 20px 40px -24px rgba(0,0,0,.6)" },
+  kpi: { borderRadius: 22, padding: 16, background: "linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02))", border: "1px solid #EEE6D8" },
+  kpiLb: { fontSize: 13.5, fontWeight: 700, color: "#5F6577" },
+  kpiVal: { display: "block", fontFamily: "'Sora','Manrope',sans-serif", fontWeight: 800, fontSize: 26, letterSpacing: "-.02em", marginTop: 4, color: "#1F2430" },
   tag: { display: "inline-flex", alignItems: "center", padding: "4px 10px", borderRadius: 999, fontWeight: 800, fontSize: 11.5, whiteSpace: "nowrap" },
-  petitBtn: { border: "1px solid rgba(255,255,255,.12)", background: "rgba(255,255,255,.05)", color: "#F5F2EA", borderRadius: 12, padding: "8px 12px", fontWeight: 800, fontSize: 12.5, cursor: "pointer" },
+  petitBtn: { border: "1px solid #EEE6D8", background: "rgba(255,255,255,.05)", color: "#1F2430", borderRadius: 12, padding: "8px 12px", fontWeight: 800, fontSize: 12.5, cursor: "pointer" },
 };
 
 export default function AdminDirect({ onBack, revenuMois = 0, onToast }) {
@@ -200,55 +200,55 @@ export default function AdminDirect({ onBack, revenuMois = 0, onToast }) {
   return (
     <div ref={haut} style={{ padding: "calc(env(safe-area-inset-top,0px) + 18px) 20px 0" }}>
       <style>{`
-        @keyframes thtPouls{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}100%{box-shadow:0 0 0 12px rgba(52,211,153,0)}}
+        @keyframes thtPouls{0%{box-shadow:0 0 0 0 rgba(46,158,106,.7)}100%{box-shadow:0 0 0 12px rgba(46,158,106,0)}}
         @keyframes thtArrive{from{opacity:0;transform:translateY(-14px);background:rgba(232,176,75,.15)}}
       `}</style>
 
       {/* En-tete comme la maquette */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, margin: "4px 0 14px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <button onClick={onBack} aria-label="Retour" style={{ width: 44, height: 44, borderRadius: 14, background: "rgba(255,255,255,.045)", border: "1px solid rgba(255,255,255,.08)", color: "#F5F2EA", fontSize: 20, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>←</button>
-          <h2 style={{ margin: 0, color: "#F5F2EA", fontSize: 25, fontWeight: 700 }}>Administration</h2>
+          <button onClick={onBack} aria-label="Retour" style={{ width: 44, height: 44, borderRadius: 14, background: "rgba(255,255,255,.045)", border: "1px solid #EEE6D8", color: "#1F2430", fontSize: 20, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>←</button>
+          <h2 style={{ margin: 0, color: "#1F2430", fontSize: 25, fontWeight: 700 }}>Administration</h2>
         </div>
       </div>
 
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "#6EE7B7", fontWeight: 800, fontSize: 14 }}>
-          <i style={{ width: 9, height: 9, borderRadius: "50%", background: "#34D399", animation: "thtPouls 1.4s infinite" }} />En direct
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "#2E7D55", fontWeight: 800, fontSize: 14 }}>
+          <i style={{ width: 9, height: 9, borderRadius: "50%", background: "#2E9E6A", animation: "thtPouls 1.4s infinite" }} />En direct
         </span>
-        <span style={{ color: "#97A3C9", fontWeight: 700, fontSize: 13, fontVariantNumeric: "tabular-nums" }}>{dateHeure(maintenant)}</span>
+        <span style={{ color: "#5F6577", fontWeight: 700, fontSize: 13, fontVariantNumeric: "tabular-nums" }}>{dateHeure(maintenant)}</span>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginTop: 14 }}>
         <div style={S.kpi}><span style={S.kpiLb}>Utilisateurs</span><b style={S.kpiVal}>{fmt(users.length)}</b></div>
-        <div style={S.kpi}><span style={S.kpiLb}>En ligne</span><b style={{ ...S.kpiVal, color: "#6EE7B7" }}>{enLigne}</b></div>
+        <div style={S.kpi}><span style={S.kpiLb}>En ligne</span><b style={{ ...S.kpiVal, color: "#2E7D55" }}>{enLigne}</b></div>
         <div style={S.kpi}><span style={S.kpiLb}>Abonnés premium</span><b style={S.kpiVal}>{premium}</b></div>
-        <div style={S.kpi}><span style={S.kpiLb}>Revenus du mois</span><b style={{ ...S.kpiVal, color: "#FFE1A1" }}>{fmt(revenuMois)}</b></div>
+        <div style={S.kpi}><span style={S.kpiLb}>Revenus du mois</span><b style={{ ...S.kpiVal, color: "#B57A14" }}>{fmt(revenuMois)}</b></div>
       </div>
 
       {aRecontacter.length > 0 && (
-        <button onClick={() => setFiltre("recontacter")} style={{ ...S.carte, width: "100%", textAlign: "left", cursor: "pointer", display: "flex", alignItems: "center", gap: 12, borderColor: "rgba(251,113,133,.35)", background: "linear-gradient(180deg,rgba(251,113,133,.12),rgba(251,113,133,.04))" }}>
+        <button onClick={() => setFiltre("recontacter")} style={{ ...S.carte, width: "100%", textAlign: "left", cursor: "pointer", display: "flex", alignItems: "center", gap: 12, borderColor: "rgba(192,57,43,.35)", background: "linear-gradient(180deg,rgba(192,57,43,.12),rgba(192,57,43,.04))" }}>
           <span style={{ fontSize: 24 }}>📲</span>
           <span style={{ flex: 1 }}>
-            <b style={{ display: "block", color: "#F5F2EA", fontSize: 15 }}>{aRecontacter.length} personne(s) à recontacter</b>
-            <span style={{ color: "#97A3C9", fontSize: 13, fontWeight: 600 }}>Inscription pas terminée : envoie-leur le message d'aide sur WhatsApp</span>
+            <b style={{ display: "block", color: "#1F2430", fontSize: 15 }}>{aRecontacter.length} personne(s) à recontacter</b>
+            <span style={{ color: "#5F6577", fontSize: 13, fontWeight: 600 }}>Inscription pas terminée : envoie-leur le message d'aide sur WhatsApp</span>
           </span>
         </button>
       )}
 
       <div style={S.carte}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-          <h3 style={{ margin: 0, color: "#F5F2EA", fontSize: 18 }}>Activité en direct</h3>
-          <span style={{ color: "#97A3C9", fontSize: 12.5, fontWeight: 700 }}>{liste.length} évén.</span>
+          <h3 style={{ margin: 0, color: "#1F2430", fontSize: 18 }}>Activité en direct</h3>
+          <span style={{ color: "#5F6577", fontSize: 12.5, fontWeight: 700 }}>{liste.length} évén.</span>
         </div>
         <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 6, scrollbarWidth: "none" }}>
           {[["tout", "Tout"], ["recontacter", `À recontacter (${aRecontacter.length})`], ["comptes", "Comptes créés"], ["connexions", "Connexions"]].map(([id, lb]) => (
-            <button key={id} onClick={() => setFiltre(id)} style={{ flex: "none", padding: "8px 14px", borderRadius: 999, border: "1px solid " + (filtre === id ? "transparent" : "rgba(255,255,255,.08)"), background: filtre === id ? "linear-gradient(135deg,#FFE9B4,#E8B04B)" : "rgba(255,255,255,.045)", color: filtre === id ? "#1B1203" : "#F5F2EA", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>{lb}</button>
+            <button key={id} onClick={() => setFiltre(id)} style={{ flex: "none", padding: "8px 14px", borderRadius: 999, border: "1px solid " + (filtre === id ? "transparent" : "#EEE6D8"), background: filtre === id ? "linear-gradient(135deg,#FFE9B4,#E8B04B)" : "rgba(255,255,255,.045)", color: filtre === id ? "#1B1203" : "#1F2430", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>{lb}</button>
           ))}
         </div>
 
         {!journalOk && <p style={{ color: "#FDA4AF", fontSize: 13, margin: "10px 0 0" }}>Le journal n'est pas encore activé dans la base (table journal_inscriptions manquante).</p>}
-        {journalOk && liste.length === 0 && <p style={{ color: "#97A3C9", fontSize: 13, margin: "14px 0 4px", textAlign: "center" }}>Rien pour le moment. Les nouvelles activités apparaîtront ici en direct.</p>}
+        {journalOk && liste.length === 0 && <p style={{ color: "#5F6577", fontSize: 13, margin: "14px 0 4px", textAlign: "center" }}>Rien pour le moment. Les nouvelles activités apparaîtront ici en direct.</p>}
 
         {liste.map((e, i) => {
           const d = new Date(e.created_at);
@@ -257,22 +257,22 @@ export default function AdminDirect({ onBack, revenuMois = 0, onToast }) {
           const aAider = idsARecontacter.has(e.id);
           const peutConfirmer = e.etape === "compte_cree";
           return (
-            <div key={e.id} style={{ borderTop: i ? "1px solid rgba(255,255,255,.08)" : "none", padding: "13px 0", animation: nouveaux[e.id] ? "thtArrive .6s cubic-bezier(.2,.9,.2,1) both" : "none" }}>
+            <div key={e.id} style={{ borderTop: i ? "1px solid #EEE6D8" : "none", padding: "13px 0", animation: nouveaux[e.id] ? "thtArrive .6s cubic-bezier(.2,.9,.2,1) both" : "none" }}>
               <div onClick={() => setOuvert(ouvert === e.id ? null : e.id)} style={{ display: "flex", alignItems: "center", gap: 12, cursor: "pointer" }}>
                 <div style={{ width: 42, height: 42, borderRadius: 14, flex: "none", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, color: "#1B1203", background: `linear-gradient(135deg,${DEGRADES[(nom.charCodeAt(0) || 0) % DEGRADES.length]})` }}>{nom[0].toUpperCase()}</div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <b style={{ display: "block", color: "#F5F2EA", fontSize: 15, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{nom}</b>
-                  <span style={{ display: "block", fontSize: 13, color: "#97A3C9", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{[e.telephone, e.prenom && e.email ? e.email : null, e.methode === "google" ? "Google" : e.methode === "telephone" ? "Numéro" : null].filter(Boolean).join(" · ") || "—"}</span>
+                  <b style={{ display: "block", color: "#1F2430", fontSize: 15, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{nom}</b>
+                  <span style={{ display: "block", fontSize: 13, color: "#5F6577", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{[e.telephone, e.prenom && e.email ? e.email : null, e.methode === "google" ? "Google" : e.methode === "telephone" ? "Numéro" : null].filter(Boolean).join(" · ") || "—"}</span>
                 </div>
-                <div style={{ textAlign: "right", fontSize: 12, color: "#97A3C9", fontWeight: 700, flex: "none" }}>
+                <div style={{ textAlign: "right", fontSize: 12, color: "#5F6577", fontWeight: 700, flex: "none" }}>
                   <span style={{ ...S.tag, ...TAG[et.c] }}>{et.lb}</span><br />{ilYa(d, maintenant)}
                 </div>
               </div>
-              <p style={{ margin: "6px 0 0 54px", color: "#6F7BA6", fontSize: 12, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
+              <p style={{ margin: "6px 0 0 54px", color: "#7A8094", fontSize: 12, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
                 {dateHeure(d)}{e.contacte_le ? ` · ✓ contacté à ${dateHeure(new Date(e.contacte_le)).split(" à ")[1]}` : ""}
               </p>
               {e.message && <p style={{ margin: "4px 0 0 54px", color: "#FDA4AF", fontSize: 12.5 }}>{e.message}</p>}
-              {ouvert === e.id && e.appareil && <p style={{ margin: "4px 0 0 54px", color: "#6F7BA6", fontSize: 11, wordBreak: "break-word" }}>Appareil : {e.appareil}</p>}
+              {ouvert === e.id && e.appareil && <p style={{ margin: "4px 0 0 54px", color: "#7A8094", fontSize: 11, wordBreak: "break-word" }}>Appareil : {e.appareil}</p>}
               {(aAider || peutConfirmer) && (
                 <div style={{ display: "flex", gap: 8, margin: "10px 0 0 54px", flexWrap: "wrap" }}>
                   <button onClick={() => envoyer(e, aAider ? "aide" : "confirmation")} style={{ ...S.petitBtn, background: "#128C7E", borderColor: "#128C7E" }}>

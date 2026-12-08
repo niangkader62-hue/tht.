@@ -6,96 +6,81 @@
    (fenetres, barre du bas, champs, boutons dores).
    ============================================================================= */
 
+/* =============================================================================
+   THEME THT — style A « Clair & simple » : fond creme, texte encre, or et vert.
+   Un seul theme clair, quel que soit le reglage du telephone.
+   ============================================================================= */
 :root {
-  --nuit: #060B21;
-  --nuit2: #0B1433;
-  --nuit3: #121D47;
+  --fond: #FBF8F2;
+  --carte: #FFFFFF;
+  --encre: #1F2430;
+  --gris: #5F6577;
+  --ligne: #EEE6D8;
   --or: #E8B04B;
-  --or2: #FFE1A1;
-  --or3: #B07A22;
-  --blanc: #F5F2EA;
-  --doux: #97A3C9;
-  --ligne: rgba(255, 255, 255, 0.08);
-  color-scheme: dark;
+  --or-fonce: #B57A14;
+  --vert: #2E9E6A;
+  --rouge: #C0392B;
+  color-scheme: light;
 }
 
-html { background: var(--nuit) !important; }
-/* Le body reste transparent : sinon il masquerait le fond "aurore" (body::before). */
+html { background: var(--fond) !important; }
 html, body {
-  color: var(--blanc);
+  color: var(--encre);
   font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-
-/* Fond "aurore" : trois halos (or, bleu, violet) qui bougent doucement derriere
-   toute l'app. Fixe : il ne defile pas avec le contenu. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: -20%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(420px 420px at 85% 12%, rgba(232, 176, 75, 0.30), transparent 70%),
-    radial-gradient(480px 480px at 10% 55%, rgba(35, 70, 255, 0.42), transparent 70%),
-    radial-gradient(380px 380px at 80% 92%, rgba(123, 61, 255, 0.32), transparent 70%);
-  animation: tht-aurore 22s ease-in-out infinite alternate;
-}
-@keyframes tht-aurore {
-  to { transform: translate(-40px, 50px) scale(1.08); }
-}
-@media (prefers-reduced-motion: reduce) {
-  body::before { animation: none; }
-}
-
-body { background: transparent !important; }
+body { background: var(--fond) !important; }
 #root { position: relative; z-index: 0; }
 
 /* Voile derriere les fenetres */
 .tht-scrim {
-  background: rgba(3, 6, 26, 0.78);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(31, 36, 48, 0.45);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 }
 
-/* Fenetre (bas de l'ecran) : fond nuit opaque pour rester lisible */
+/* Fenetre (bas de l'ecran) : blanche */
 .tht-modal {
-  background: linear-gradient(180deg, #121D47, #0B1433) !important;
+  background: #FFFFFF !important;
   border: 1px solid var(--ligne) !important;
-  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  box-shadow: 0 -12px 40px rgba(31, 36, 48, 0.18);
 }
 
-/* Barre de navigation du bas : pilule en verre flottante, comme la maquette */
+/* Barre de navigation du bas : blanche, collee en bas, comme la maquette A */
 .tht-nav {
-  bottom: 12px !important;
-  width: calc(100% - 24px) !important;
-  border-radius: 26px;
-  padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
-  background: rgba(11, 20, 51, 0.82) !important;
-  border: 1px solid var(--ligne) !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  bottom: 0 !important;
+  width: 100% !important;
+  border-radius: 0;
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+  background: #FFFFFF !important;
+  border: none !important;
+  border-top: 1px solid var(--ligne) !important;
+  box-shadow: 0 -4px 16px rgba(31, 36, 48, 0.06);
 }
-.tht-nav button { border-radius: 16px; margin: 0 2px; transition: background 0.2s ease; }
-.tht-nav button[aria-current="page"] { background: rgba(232, 176, 75, 0.14) !important; }
+.tht-nav button { border-radius: 14px; margin: 0 2px; transition: background 0.2s ease; }
+.tht-nav button[aria-current="page"] { background: #FFF4DC !important; }
+.tht-nav button[aria-current="page"] * { color: var(--or-fonce) !important; }
 
-/* Champs de saisie : focus dore */
+/* Cartes blanches : legere ombre pour se detacher du fond creme */
+[style*="background: rgb(255, 255, 255)"][style*="border-radius"] { box-shadow: 0 2px 10px rgba(31, 36, 48, 0.05); }
+
+/* Champs de saisie */
 input, textarea, select {
-  color: var(--blanc);
+  color: var(--encre);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
+input::placeholder, textarea::placeholder { color: #9A9EA9; }
 input:focus, textarea:focus, select:focus {
   border-color: var(--or) !important;
-  box-shadow: 0 0 0 4px rgba(232, 176, 75, 0.14);
+  box-shadow: 0 0 0 4px rgba(232, 176, 75, 0.18);
 }
-select option { background: var(--nuit2); color: var(--blanc); }
+select option { background: #FFFFFF; color: var(--encre); }
 
 /* Boutons dores (degrade or) : ombre doree + reflet qui passe, comme la maquette */
 button[style*="rgb(255, 233, 180)"] {
   position: relative;
   overflow: hidden;
-  box-shadow: 0 12px 30px -10px rgba(232, 176, 75, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 20px -10px rgba(181, 122, 20, 0.55);
 }
 button[style*="rgb(255, 233, 180)"]::after {
   content: "";
@@ -125,15 +110,7 @@ h1, h2, h3,
   letter-spacing: -0.02em;
 }
 
-/* Fond "aurore" : 3 halos qui flottent chacun a leur rythme (comme la maquette) */
-body::before { display: none; }
-.aurore { position: fixed; inset: -25%; z-index: -1; pointer-events: none; }
-.aurore i { position: absolute; border-radius: 50%; }
-.aurore i:nth-child(1) { width: 420px; height: 420px; top: 8%; right: 8%; background: radial-gradient(circle, rgba(232,176,75,0.34), rgba(232,176,75,0) 68%); animation: flotte1 18s ease-in-out infinite; }
-.aurore i:nth-child(2) { width: 520px; height: 520px; top: 40%; left: 5%; background: radial-gradient(circle, rgba(35,70,255,0.45), rgba(35,70,255,0) 68%); animation: flotte2 22s ease-in-out infinite; }
-.aurore i:nth-child(3) { width: 400px; height: 400px; bottom: 5%; right: 15%; background: radial-gradient(circle, rgba(123,61,255,0.34), rgba(123,61,255,0) 68%); animation: flotte1 26s ease-in-out infinite reverse; }
-@keyframes flotte1 { 50% { transform: translate(-80px, 90px) scale(1.15); } }
-@keyframes flotte2 { 50% { transform: translate(90px, -70px) scale(0.9); } }
+.aurore { display: none; }
 
 /* Entree d'ecran : chaque bloc monte en fondu, l'un apres l'autre (70 ms d'ecart) */
 @keyframes monte { from { opacity: 0; transform: translateY(16px); } }
@@ -161,13 +138,13 @@ body::before { display: none; }
 /* Ecran de demarrage (splash) de la maquette */
 .tht-splash { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
 .tht-logo-xl { position: relative; width: 112px; height: 112px; }
-.tht-logo-xl img { position: relative; width: 112px; height: 112px; border-radius: 32px; animation: pop 1s cubic-bezier(0.2, 1.4, 0.3, 1) both; filter: drop-shadow(0 18px 40px rgba(232,176,75,0.5)); }
+.tht-logo-xl img { position: relative; width: 112px; height: 112px; border-radius: 32px; animation: pop 1s cubic-bezier(0.2, 1.4, 0.3, 1) both; filter: drop-shadow(0 12px 28px rgba(181,122,20,0.30)); }
 .tht-logo-xl i { position: absolute; inset: 0; border-radius: 32px; border: 1.5px solid rgba(232,176,75,0.5); animation: onde 2s ease-out infinite; }
 .tht-logo-xl i:nth-child(2) { animation-delay: 0.7s; }
 @keyframes pop { from { transform: scale(0.4) rotate(-12deg); opacity: 0; } }
 @keyframes onde { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.9); opacity: 0; } }
-.tht-mot { font: 800 40px "Sora", sans-serif; letter-spacing: -0.03em; margin-top: 26px; background: linear-gradient(180deg, #fff 20%, #FFE1A1 100%); -webkit-background-clip: text; background-clip: text; color: transparent; animation: monte 0.8s 0.3s both; }
-.tht-charge { width: 140px; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 30px; }
+.tht-mot { font: 800 40px "Sora", sans-serif; letter-spacing: -0.03em; margin-top: 26px; color: var(--encre); animation: monte 0.8s 0.3s both; }
+.tht-charge { width: 140px; height: 4px; border-radius: 4px; background: #EFE8DA; overflow: hidden; margin-top: 30px; }
 .tht-charge i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #B07A22, #FFE1A1); border-radius: 4px; animation: remplit 1.6s 0.3s ease-in-out forwards; }
 @keyframes remplit { to { width: 100%; } }
 

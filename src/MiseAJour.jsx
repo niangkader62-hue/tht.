@@ -63,10 +63,10 @@ export default function MiseAJour() {
     <div role="status" style={{position:"fixed",top:"calc(env(safe-area-inset-top,0px) + 10px)",left:"50%",transform:"translateX(-50%)",width:"calc(100% - 24px)",maxWidth:440,zIndex:1000,display:"flex",alignItems:"center",gap:12,padding:"12px 12px 12px 16px",borderRadius:20,background:"rgba(11,20,51,0.92)",border:"1px solid rgba(232,176,75,0.45)",boxShadow:"0 18px 40px -12px rgba(0,0,0,0.7)",backdropFilter:"blur(16px)",WebkitBackdropFilter:"blur(16px)"}}>
       <span style={{fontSize:22}}>✨</span>
       <div style={{flex:1,minWidth:0}}>
-        <p style={{margin:0,color:"#F5F2EA",fontWeight:800,fontSize:14}}>Nouvelle version de THT</p>
-        <p style={{margin:0,color:"#97A3C9",fontSize:12}}>Touche pour l'installer tout de suite</p>
+        <p style={{margin:0,color:"#1F2430",fontWeight:800,fontSize:14}}>Nouvelle version de THT</p>
+        <p style={{margin:0,color:"#5F6577",fontSize:14}}>Touche pour l'installer tout de suite</p>
       </div>
-      <button onClick={()=>{setEnCours(true);appliquerMiseAJour();}} disabled={enCours} style={{border:"none",borderRadius:14,padding:"10px 14px",fontWeight:800,fontSize:13,color:"#1B1203",background:"linear-gradient(135deg,#FFE9B4 0%,#E8B04B 48%,#C38427 100%)",cursor:"pointer",whiteSpace:"nowrap"}}>
+      <button onClick={()=>{setEnCours(true);appliquerMiseAJour();}} disabled={enCours} style={{border:"none",borderRadius:14,padding:"10px 14px",fontWeight:800,fontSize:14,color:"#1B1203",background:"linear-gradient(135deg,#FFE9B4 0%,#E8B04B 48%,#C38427 100%)",cursor:"pointer",whiteSpace:"nowrap"}}>
         {enCours ? "Mise a jour..." : "Mettre a jour"}
       </button>
     </div>
